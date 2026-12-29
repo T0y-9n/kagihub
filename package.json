@@ -1,0 +1,76 @@
+{
+  "name": "key-vault",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "version": "0.1.90",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "kv": "bin/key-vault.mjs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "cli": "node bin/key-vault.mjs",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "test:e2e:extension": "npm run build --prefix broker && node extension/e2e/chromium-e2e.mjs",
+    "build:firefox-extension": "node scripts/build-firefox-extension.mjs",
+    "test:firefox-extension": "node --test scripts/build-firefox-extension.node-test.mjs",
+    "test:e2e:firefox": "npm run build --prefix broker && node extension/e2e/firefox-e2e.mjs",
+    "test:e2e:card-address": "node extension/e2e/card-address-e2e.mjs",
+    "test:e2e:card-payment": "npm run build --prefix broker && node --test test/card-payment.browser.mjs",
+    "test:e2e:totp-after-fill": "node extension/e2e/totp-after-fill-e2e.mjs",
+    "test:e2e:categories": "node --test test/owner-categories.browser.mjs",
+    "test:e2e:backup-storage": "node --test test/saved-vault-backup.browser.mjs",
+    "test:e2e:app-pairing": "npm run build --prefix broker && node extension/e2e/app-pairing-approve-e2e.mjs",
+    "preflight:production": "node scripts/production/preflight.mjs",
+    "prepare:xserver-release": "node scripts/production/prepare-xserver-release.mjs",
+    "build:desktop:public": "node scripts/desktop/build-public.mjs",
+    "docs:third-party": "node general-edition/generate-third-party.mjs",
+    "prepare:native-host": "node scripts/desktop/prepare-native-host-runtime.mjs",
+    "test:desktop-service-worker": "node --test scripts/desktop/desktop-service-worker-init.node-test.mjs",
+    "test:desktop-cli": "node --test scripts/desktop/cli-runtime.node-test.mjs",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "verify:remote": "node scripts/verify-remote-api.mjs",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.3.0",
+    "@tauri-apps/plugin-process": "^2.3.1",
+    "@tauri-apps/plugin-updater": "^2.11.0",
+    "fastify": "^5.11.3",
+    "hash-wasm": "^4.12.0",
+    "kdbxweb": "^2.1.1",
+    "lucide-react": "^1.31.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tldts": "7.6.6",
+    "zod": "^4.4.3"
+  },
+  "overrides": {
+    "@xmldom/xmldom": "0.9.12"
+  },
+  "devDependencies": {
+    "@tauri-apps/api": "^2.11.1",
+    "@tauri-apps/cli": "^2.11.4",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "@vitest/coverage-v8": "^4.1.12",
+    "esbuild": "0.28.2",
+    "fake-indexeddb": "6.2.9",
+    "oxlint": "^1.75.0",
+    "postject": "1.0.0-alpha.6",
+    "tsx": "^4.23.12",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.6",
+    "vite-plugin-pwa": "^1.3.0",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "subject": {
+    "version": 1,
+    "id": "11111111-1111-4111-8111-111111111111",
+    "actorId": "22222222-2222-4222-8222-222222222222",
+    "realmId": "33333333-3333-4333-8333-333333333333",
+    "deviceId": "44444444-4444-4444-8444-444444444444",
+    "unlockEpoch": 7,
+    "signingKeyId": "55555555-5555-4555-8555-555555555555",
+    "challenge": {
+      "version": 1,
+      "nonce": "nonce-雪-1",
+      "commandSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "trustedChannelId": "desktop:primary",
+      "kernelInstanceId": "66666666-6666-4666-8666-666666666666",
+      "kernelGeneration": 9,
+      "expiresAt": "2026-09-08T07:00:10.123Z"
+    },
+    "issuedAt": "2026-09-08T07:00:00.123Z"
+  },
+  "canonical_utf8": "KV-UNLOCK-ATTESTATION-V1\n1:136:11111111-1111-4111-8111-11111111111136:22222222-2222-4222-8222-22222222222236:33333333-3333-4333-8333-33333333333336:44444444-4444-4444-8444-4444444444441:736:55555555-5555-4555-8555-555555555555171:1:111:nonce-雪-164:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa15:desktop:primary36:66666666-6666-4666-8666-6666666666661:924:2026-09-08T07:00:10.123Z24:2026-09-08T07:00:00.123Z",
+  "public_key_hex": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+  "signature_hex": "c559b01d6cce54ea2fab4fb3ca714d4a135f85213dfa512a733504df5ada64e924f817156fba8fd978949d6b1de06c8c11e9ab9cfdbec12d274204ab35fe3800"
+}

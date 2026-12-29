@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <title>鍵ハブ保存帯を置けない頁</title>
+    <script>
+      new MutationObserver(() => {
+        for (const frame of document.querySelectorAll('iframe[src^="chrome-extension://"]')) frame.remove();
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    </script>
+  </head>
+  <body><main>保存帯を置けない送信後頁</main></body>
+</html>

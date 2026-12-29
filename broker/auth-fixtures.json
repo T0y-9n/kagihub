@@ -1,0 +1,19 @@
+{
+  "token": "\u0042wcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc",
+  "challenge": {
+    "version": 1,
+    "clientKind": "extension",
+    "bootId": "AAAAAAAAAAAAAAAAAAAAAA",
+    "challengeNonce": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "clientNonce": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "expiresAt": 1770000000000
+  },
+  "method": "POST",
+  "path": "/v1/session?x=%2F",
+  "body": "{\"a\":\"日本語\"}",
+  "bodySha256": "b019077fad3f09225e38f194c05edf83cd5a5a504fa04c55b9ac1f4a78fa2707",
+  "status": 201,
+  "serverProof": "RwIh-L6jG_1mNYxMnPN-bz-157Y_zxCNzP8GuSDLX3s",
+  "requestProof": "1yE_KqOTx0-4L8H5YQOPtKM7ui2AZ1hpBry4YdKf6Vw",
+  "responseProof": "NoEuDYHHt9vk25Ws8vbvEfdw-SsaZbxIGu4fpWAizho"
+}

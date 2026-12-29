@@ -1,0 +1,88 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_extensionName__",
+  "description": "__MSG_extensionDescription__",
+  "version": "0.3.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuVOivqCI87wMdNkQE33P7LTxOrCb8RtgMhWaoFaFJUUZfgjlHyGboLe2vE7C48vJInN3hsd+gVydnVLFTCMtQ3zJWExBSXHmAH6nQQ27QIywC//ButwXEKA2kW8u/MaSAE68faGATpIiTeSjTHRHD9d/AkXIr1qvr1hR/y6bVSJT4EU7PQpRLNf8I3xd0tu6WcrzHsa4laDnASUHt1Oy4dc/aaHAUV4IxO29WNkWFXwUuSP8gAgoRIaBkvAQAGIunTxX/uvowozrL0OH8XmzDVlHpsb9OCvdG9SB7x3JI0Xb8dnD7sfhp2ad1my3kpfsYsTk6tFKchw4lqGdh5adVQIDAQAB",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["activeTab", "alarms", "nativeMessaging", "notifications", "scripting", "storage"],
+  "optional_permissions": ["privacy"],
+  "optional_host_permissions": ["https://*/*"],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "https://js.stripe.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*"],
+      "js": ["passkey-page.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://*/*"],
+      "js": ["passkey-content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://*/*"],
+      "js": ["sign-in-with-content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*/*"],
+      "js": ["content.js", "inline-menu-host.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*/*"],
+      "js": ["totp-after-fill-content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page-ui.html"],
+      "matches": ["https://*/*"],
+      "use_dynamic_url": true
+    }
+  ],
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "autotype": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "__MSG_commandAutoType__"
+    },
+    "_execute_action": {
+      "description": "__MSG_commandOpen__"
+    }
+  },
+  "options_page": "options.html",
+  "externally_connectable": {
+    "matches": [
+      "https://*/*"
+    ]
+  }
+}

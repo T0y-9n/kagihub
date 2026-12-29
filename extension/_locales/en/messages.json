@@ -1,0 +1,68 @@
+{
+  "brandName": {
+    "message": "KagiHub"
+  },
+  "extensionName": {
+    "message": "KagiHub Autofill"
+  },
+  "extensionDescription": {
+    "message": "Fills in the login you pick from KagiHub, saves new ones when you ask, and uses passkeys kept in KagiHub."
+  },
+  "actionTitle": {
+    "message": "Fill from KagiHub"
+  },
+  "commandAutoType": {
+    "message": "Auto-Type a KagiHub login into the current page"
+  },
+  "commandOpen": {
+    "message": "Open the KagiHub suggestions"
+  },
+  "pickFromToolbar": {
+    "message": "KagiHub: Choose from the KagiHub button in the toolbar."
+  },
+  "frameSuggestions": {
+    "message": "KagiHub suggestions"
+  },
+  "frameSave": {
+    "message": "KagiHub save confirmation"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "closeNotice": {
+    "message": "Close the KagiHub notice"
+  },
+  "totpFailed": {
+    "message": "The one-time code could not be created. Check that KagiHub is open."
+  },
+  "totpInserted": {
+    "message": "The one-time code is filled in. Submit it yourself."
+  },
+  "totpLabel": {
+    "message": "KagiHub one-time code"
+  },
+  "totpOffer": {
+    "message": "KagiHub: The one-time code for the login you just filled is ready."
+  },
+  "totpInsert": {
+    "message": "Enter one-time code"
+  },
+  "captureUnlock": {
+    "message": "This login was not saved. Open KagiHub and unlock it. The first time, register the extension ID under \"Browser autofill\", connect, and then sign in to the site again."
+  },
+  "captureConnect": {
+    "message": "This login was not saved. Register the KagiHub URL under \"Connection settings\" in the extension, save it, and unlock the vault. The first time, register the extension ID under \"Browser autofill\", connect, and then sign in to the site again."
+  },
+  "captureFailed": {
+    "message": "This login was not saved. The extension could not keep it temporarily. Check the suggestions in KagiHub, and if it is not there, sign in to the site again."
+  },
+  "captureQueueFull": {
+    "message": "There are already $COUNT$ logins waiting to be saved, which is the limit. This login was not saved. Review the waiting ones in KagiHub.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  }
+}

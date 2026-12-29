@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>鍵ハブ自動入力の接続設定</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <span class="eyebrow">鍵ハブ</span>
+      <h1>アプリとの接続</h1>
+      <p>解錠中の資格情報を受け取れるアプリのオリジンを1つだけ登録します。パスは入力しません。</p>
+      <label>鍵ハブアプリのURL<input id="app-origin" type="url" placeholder="https://vault.example.com" /></label>
+      <div id="app-origin-warning" class="app-origin-warning" hidden>
+        <p>鍵ハブ: 配布版は HTTPS の接続先だけにつなぎます</p>
+        <button id="save-app-origin" type="button" class="secondary">HTTPS の接続先を登録する</button>
+      </div>
+      <p id="app-origin-status" role="status" hidden></p>
+      <section id="desktop-connection" aria-labelledby="desktop-title">
+        <h2 id="desktop-title">デスクトップとつなぐ</h2>
+        <p>つなぐと、デスクトップの鍵ハブを解錠している間は、この拡張も解錠されます。つなぐのは最初の1回だけです。</p>
+        <p id="desktop-status" role="status"></p>
+        <button id="desktop-connect" type="button">デスクトップとつなぐ</button>
+        <div id="desktop-number" hidden>
+          <p>デスクトップの鍵ハブに出ている番号と、この番号を見比べてください。</p>
+          <output id="desktop-code" class="desktop-code"></output>
+          <p>同じ時は、ここで「同じ番号です」を、デスクトップで「OK」を押してください。</p>
+          <button id="desktop-same" type="button">同じ番号です</button>
+          <button id="desktop-different" class="secondary" type="button">違う・出ていない</button>
+        </div>
+      </section>
+      <section class="ai-settings">
+        <h2>AIからの入力依頼</h2>
+        <p>AIは対象サイトのオリジンと不透明な候補だけを要求できます。IDとパスワードは、拡張画面で毎回承認したときだけ現在のページへ直接入力します。</p>
+        <label class="toggle"><input id="ai-enabled" type="checkbox" />AI入力連携を明示的に有効にする</label>
+        <div id="ai-fields">
+          <label>接続先のURL（この端末の中だけ）<input id="broker-url" type="url" value="http://127.0.0.1:7341" /></label>
+          <label>連携トークン<input id="integration-token" type="password" autocomplete="off" placeholder="43文字のBase64URL" /></label>
+          <p class="security-note">連携トークンはこの端末だけに保存します。ブラウザの同期には載せません。</p>
+        </div>
+      </section>
+      <button id="save" type="button">設定を保存</button>
+      <p id="message" role="status"></p>
+      <section aria-labelledby="saving-title">
+        <h2 id="saving-title">ブラウザのパスワード保存案内</h2>
+        <p>このブラウザプロファイルで、Chrome・Edge 自身が新しいパスワードの保存を提案する設定を変更します。鍵ハブでの保存や、ほかの拡張による案内は別の操作です。</p>
+        <button id="stop-password-saving" type="button" disabled>このプロファイルの保存案内を止める</button>
+        <button id="release-password-saving" class="secondary" type="button" disabled>鍵ハブによる設定を解除</button>
+        <p id="password-saving-status" role="status"></p>
+        <details>
+          <summary>組織が管理する端末で設定を確認する</summary>
+          <p>Chrome は <code>chrome://policy</code>、Edge は <code>edge://policy</code> を開き、<code>PasswordManagerEnabled</code> を検索してください。組織が値を固定している場合は、変更について端末の管理者に相談してください。</p>
+        </details>
+        <details>
+          <summary>Apple の自動入力と iCloud の同期</summary>
+          <p>iPhone は「設定」→「一般」→「自動入力とパスワード」、Mac は「システム設定」→「一般」→「自動入力とパスワード」を開きます。対応アプリをインストールし、提供元の一覧に鍵ハブが表示される端末で選択してください。</p>
+          <p>自動入力の提供元は候補を表示するアプリを決めます。iCloud キーチェーンの同期は、Apple Account の iCloud 設定で管理します。Windows で iCloud パスワード拡張を使う場合は、その拡張の設定も個別に確認してください。</p>
+        </details>
+      </section>
+      <section aria-labelledby="totp-after-fill-title">
+        <h2 id="totp-after-fill-title">確認コード（TOTP）</h2>
+        <p>確認コードを登録した項目のログインを入れたあと、同じサイトの確認コードの欄に「確認コードを入れる」を出します（3分間）。送信はしません。</p>
+        <label><input id="totp-after-fill-copy" type="checkbox" /> ログインを入れたときに確認コードをクリップボードへ写す（30秒で消します）</label>
+        <p id="totp-after-fill-status" role="status"></p>
+      </section>
+      <section>
+        <h2>拡張機能ID</h2>
+        <code id="extension-id"></code>
+        <p>鍵ハブアプリ側の「ブラウザ自動入力」にこのIDを登録します。</p>
+      </section>
+    </main>
+    <script src="options.js" type="module"></script>
+    <script src="password-saving-options.js" type="module"></script>
+  </body>
+</html>

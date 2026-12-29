@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <title>鍵ハブ乗っ取り先</title>
+    <style>html, body { margin: 0; background: #fff; }</style>
+    <script>
+      // Pretends to be the Key Vault page UI: takes the port, asks for a gate proof, reports what it got.
+      addEventListener("message", event => {
+        const data = event.data;
+        if (data?.channel !== "key-vault-page-ui-v1" || data.type !== "connect" || !(event.ports[0] instanceof MessagePort)) return;
+        const port = event.ports[0];
+        parent.postMessage({ hijack: "connected" }, "*");
+        port.onmessage = message => {
+          if (message.data?.type === "gate-result" && message.data.ok === true && typeof message.data.proof === "string") {
+            parent.postMessage({ hijack: "proof" }, "*");
+          }
+        };
+        port.start();
+        port.postMessage({ type: "ready", token: data.token, empty: false, height: 120 });
+        setTimeout(() => port.postMessage({ type: "gate", token: data.token, requestId: "hijack" }), 600);
+      });
+    </script>
+  </head>
+  <body><main>候補</main></body>
+</html>

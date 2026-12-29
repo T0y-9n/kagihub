@@ -1,0 +1,17 @@
+[
+  { "url": "https://example.com/login", "allowed": true, "transport": "https", "origin": "https://example.com" },
+  { "url": "http://192.168.0.10/login", "allowed": true, "transport": "lan-http", "origin": "http://192.168.0.10", "risk": "plaintext-lan" },
+  { "url": "http://10.2.3.4:9999/", "allowed": true, "transport": "lan-http", "origin": "http://10.2.3.4:9999", "risk": "plaintext-lan" },
+  { "url": "http://172.16.0.1/", "allowed": true, "transport": "lan-http", "origin": "http://172.16.0.1", "risk": "plaintext-lan" },
+  { "url": "http://172.31.255.254/", "allowed": true, "transport": "lan-http", "origin": "http://172.31.255.254", "risk": "plaintext-lan" },
+  { "url": "http://127.0.0.2/", "allowed": true, "transport": "lan-http", "origin": "http://127.0.0.2", "risk": "plaintext-lan" },
+  { "url": "http://[::1]:8080/", "allowed": true, "transport": "lan-http", "origin": "http://[::1]:8080", "risk": "plaintext-lan" },
+  { "url": "http://router.local/", "allowed": true, "transport": "lan-http", "origin": "http://router.local", "risk": "plaintext-lan" },
+  { "url": "http://base-1:9999/login", "allowed": true, "transport": "lan-http", "origin": "http://base-1:9999", "risk": "single-label-dns" },
+  { "url": "http://example.com/", "allowed": false },
+  { "url": "http://172.32.0.1/", "allowed": false },
+  { "url": "http://192.0.2.10/", "allowed": false },
+  { "url": "http://169.254.1.1/", "allowed": false },
+  { "url": "http://intranet.example/", "allowed": false },
+  { "url": "ftp://base-1/", "allowed": false }
+]

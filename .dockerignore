@@ -1,0 +1,16 @@
+.git
+.github
+.vscode
+node_modules
+server/node_modules
+server/dist
+mirror/node_modules
+mirror/dist
+mirror/test
+dist
+coverage
+*.log
+.env
+deploy/.env
+docs
+extension

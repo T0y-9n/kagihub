@@ -1,0 +1,47 @@
+# The Windows passkey provider is its own small crate so tauri-build does not embed the app
+# manifest into it: this exe needs its own manifest, which carries the package identity (<msix>),
+# and two manifests in one exe fail to link (CVT1100 duplicate resource).
+# The source stays in ../src (passkey_plugin_*.rs) so the app crate tests the same code.
+[package]
+name = "key-vault-passkey-provider"
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "key-vault-passkey-provider"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
+rand = "0.8"
+data-encoding = "2"
+
+[build-dependencies]
+static_vcruntime = "3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Pipes",
+    "Win32_System_IO",
+    "Win32_Security_Authorization",
+    "Win32_UI_Shell",
+    "Win32_Security_Cryptography",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_SystemInformation"] }

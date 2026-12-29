@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "publisher": "T0y-9n",
+    "createUpdaterArtifacts": false,
+    "resources": {
+      "target/public-licenses/": "licenses/"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": []
+    },
+    "release-notice": {
+      "repository": "T0y-9n/kagihub"
+    }
+  }
+}

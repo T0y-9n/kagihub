@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Key-Vault main window permissions",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "process:allow-restart",
+    "core:window:allow-set-content-protected",
+    "dialog:allow-message",
+    "core:window:allow-unminimize",
+    "core:window:allow-set-focus"
+  ]
+}

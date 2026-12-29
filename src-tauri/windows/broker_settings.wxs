@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="KeyVaultBrokerSettingsMigration" Guid="*">
+        <File Id="KeyVaultBrokerSettingsScript" Source="$(sys.SOURCEFILEDIR)migrate_broker_settings.ps1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+    <!-- Check the installed script before executing its contents in the elevated action. -->
+    <CustomAction Id="MigrateKeyVaultBrokerSettings" Directory="INSTALLDIR"
+                  ExeCommand="&quot;[SystemFolder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -Command &quot;$env:PSModulePath=[\[]IO.Path[\]]::Combine($PSHOME,'Modules'); try { $s=[\[]IO.File[\]]::ReadAllText('migrate_broker_settings.ps1').Replace(([\[]string[\]][\[]char[\]]13+[\[]char[\]]10),[\[]string[\]][\[]char[\]]10); $h=[\[]BitConverter[\]]::ToString([\[]Security.Cryptography.SHA256[\]]::Create().ComputeHash([\[]Text.Encoding[\]]::UTF8.GetBytes($s))).Replace('-',''); if ($h -cne 'C1D41E28BA8DAD6AEE608548A53376960FE316E7F86EBF41EC13DCC56FEBDB18') { exit 1 }; &amp; ([\[]scriptblock[\]]::Create($s)) } catch { exit 1 }&quot;"
+                  Execute="deferred" Impersonate="no" Return="check" />
+    <InstallExecuteSequence>
+      <Custom Action="MigrateKeyVaultBrokerSettings" After="InstallFiles">NOT REMOVE~="ALL"</Custom>
+    </InstallExecuteSequence>
+  </Fragment>
+</Wix>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Embedded into key-vault-passkey-provider.exe by build.rs: gives the exe the identity of the
+     package in AppxManifest.xml next to this file (names must match it exactly). -->
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="1.0.0.0" name="Ryuko.KeyVault.PasskeyProvider" />
+  <msix xmlns="urn:schemas-microsoft-com:msix.v1"
+    publisher="CN=Ryuko Key Vault"
+    packageName="Ryuko.KeyVault.PasskeyProvider"
+    applicationId="PasskeyProvider" />
+</assembly>

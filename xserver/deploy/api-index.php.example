@@ -1,0 +1,5 @@
+<?php
+declare(strict_types=1);
+
+// Public wrapper only. Do not copy src/, config.local.php, bin/, or schema.sql into DocumentRoot.
+require '/home/example/key-vault-server/public/index.php';

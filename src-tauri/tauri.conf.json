@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Key-Vault",
+  "version": "0.1.90",
+  "identifier": "com.ryuko.keyvault",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build && npm run build --prefix broker && npm run prepare:native-host && node scripts/desktop/build-atomic-replace.mjs && node scripts/desktop/build-passkey-provider.mjs",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "KagiHub",
+        "visible": false,
+        "width": 1180,
+        "height": 820,
+        "minWidth": 420,
+        "minHeight": 620,
+        "useHttpsScheme": true,
+        "dragDropEnabled": false,
+        "contentProtected": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src ipc: http://ipc.localhost http://127.0.0.1:7341 https:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "publisher": "T0y-9n",
+    "targets": ["msi", "nsis"],
+    "resources": {
+      "../artifacts/windows/native-host-runtime/KeyVault-PC/broker/": "broker/",
+      "../artifacts/windows/native-host-runtime/KeyVault-PC/runtime/": "runtime/",
+      "../artifacts/windows/native-host-runtime/KeyVault-PC/extension/": "extension/",
+      "../artifacts/windows/native-host-runtime/KeyVault-PC/cli/": "cli/",
+      "../artifacts/windows/native-host-runtime/KeyVault-PC/connectors/": "connectors/",
+      "target/release/key-vault-atomic-replace.exe": "key-vault-atomic-replace.exe",
+      "target/release/kv-trust-company.exe": "kv-trust-company.exe",
+      "passkey-provider/target/release/key-vault-passkey-provider.exe": "key-vault-passkey-provider.exe",
+      "passkey-package/AppxManifest.xml": "passkey-package/AppxManifest.xml",
+      "passkey-package/logo.png": "passkey-package/logo.png"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "allowDowngrades": false,
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "wix": {
+        "upgradeCode": "cb6ade53-6012-5c48-8958-af26f4cfccf1",
+        "fragmentPaths": ["windows/broker_settings.wxs"],
+        "componentRefs": ["KeyVaultBrokerSettingsMigration"]
+      },
+      "nsis": {
+        "installMode": "perMachine",
+        "template": "windows/installer.nsi",
+        "installerHooks": "windows/native-host-hooks.nsh"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEY1MzNDODdDNDg1RDhDQkQKUldTOWpGMUlmTWd6OVYrMVNhTFN5Z21QcmZCZzhxdnpZR3lwRmU5UVIvUUFIYUhVZVZpYTJ4VHMK",
+      "endpoints": [
+        "https://updates.example.com/desktop-updates/key-vault/latest.json"
+      ]
+    }
+  }
+}

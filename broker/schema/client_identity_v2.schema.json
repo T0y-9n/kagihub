@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://key-vault.local/schema/client_identity_v2.schema.json",
+  "title": "Key-Vault client identity v2 (Ed25519)",
+  "description": "登録済み client の身元。★秘密鍵は 1 つも入らない — broker が持つのは公開鍵だけである。指揮官 root の設計訂正 (2026-09-05 18:21) による: realm は transport の種別ではなく登録済みの安全領域であり、既存の appId は改名せず external_client_id として保存する。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "realm_id",
+    "client_id",
+    "external_client_id",
+    "registration_ref",
+    "client_kind",
+    "key_generation",
+    "authentication_key",
+    "registered_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2,
+      "description": "1 は HMAC 期の台帳 (paired-apps.json)。2 でこの形になる。読めない版は fail-closed。"
+    },
+    "realm_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "★登録済みの安全領域 (認可の境界)。**採番するのは Code:Rei control plane だけ**で、Key-Vault は Space の対応を保存するだけである — 自分で採番も、名称からの hash 化もしない。nil UUID は受けない。transport の種別 (local / extension / paired-app) は realm ではない — それは client_kind である。いま各所に在る文字列の realm は、版つき migration の別 gate で扱う (黙って別名にしない)。"
+    },
+    "realm_kind": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "★識別子ではない。人が読むための種別 (company / personal / staff など)。突き合わせに使ってはならない — 使ってよいのは realm_id だけである。"
+    },
+    "realm_slug": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "★識別子ではない。人が読むための短い名前。realm_kind と同じく突き合わせには使わない。"
+    },
+    "client_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "★正準の client 識別子。新規に採番する。external_client_id を改名したものではない。"
+    },
+    "external_client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "description": "★HMAC 期の appId をそのまま保存したもの。経路 allowlist (isPairedAppRoute) と handoff の宛先が既にこの値で組まれているため、改名も多重定義もしない。client_id との対応はこの欄で保つ。"
+    },
+    "actor_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "★client とは別の登録済み主体。誰の権限で動いているかであり、どのプログラムが動いているかではない。省略可 (未登録の client は主体を持たない)。"
+    },
+    "registration_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{22,43}$",
+      "description": "この登録 1 件を指す不透明な参照。台帳の行と 1 対 1。"
+    },
+    "client_kind": {
+      "enum": ["local", "extension", "paired-app"],
+      "description": "transport の種別。★これは realm ではない。経路 allowlist と対で意味を持つ。"
+    },
+    "key_generation": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "★HMAC 期の epoch と同じもの。再承認と取り消しのたびに 1 進む。旧世代の署名は以後一致しない。"
+    },
+    "authentication_key": { "$ref": "#/$defs/publicKey" },
+    "audit_signing_key": {
+      "$ref": "#/$defs/publicKey",
+      "description": "★認証鍵とは用途を分ける。同じ鍵を両方に使ってはならない (purpose_conflict)。理由: 認証鍵は取り消しで即死するが、監査署名は過去の分が後から検証できなければ値打ちが無い。同じ鍵だと取り消した瞬間に過去の監査が全部検証不能になる。"
+    },
+    "binary_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "実行ファイルの身元。鍵の所有とは別の性質なので両方持つ。"
+    },
+    "registered_at": { "type": "integer", "minimum": 0 },
+    "revoked_at": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "取り消し。墓標として残す — 行ごと消すと、いつ誰が取り消したかが失われる。"
+    },
+    "locked": {
+      "type": "boolean",
+      "default": false,
+      "description": "施錠中。★取り消しとは別。施錠は一時的で、解錠すれば戻る。拒否の理由も別にする — 施錠を「鍵が違う」と読ませない。"
+    }
+  },
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "canonical UUID (小文字・ハイフンつき)。大文字や中括弧つきは受けない — 同じ身元が 2 通りに書けると、突き合わせが壊れる。"
+    },
+    "publicKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key_id", "algorithm", "public_key_b64", "purpose"],
+      "properties": {
+        "key_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "★公開鍵そのものから導く (SHA-256 の base64url)。台帳の欄を書き換えても key_id は動かないので、鍵と id の食い違いが起きない。"
+        },
+        "algorithm": { "const": "ed25519" },
+        "public_key_b64": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "32 byte の生の公開鍵 (base64url・パディング無し)。★秘密鍵はここにも他のどこにも入らない。"
+        },
+        "purpose": {
+          "enum": ["authentication", "audit-signing"],
+          "description": "★用途。署名する byte 列の先頭にも入るので、認証の署名を監査の署名として使い回せない。"
+        }
+      }
+    }
+  }
+}

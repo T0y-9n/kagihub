@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>鍵ハブ自動入力</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header><span class="mark">K</span><strong>鍵ハブ</strong></header>
+    <main>
+      <section id="app-pairing" class="ai-approval" hidden>
+        <span class="eyebrow">アプリを金庫に接続する (初回だけ)</span>
+        <div id="app-pairings"></div>
+      </section>
+      <section id="app-handoff" class="ai-approval" hidden>
+        <span class="eyebrow">アプリへログイン情報を渡す</span>
+        <div id="app-handoffs"></div>
+      </section>
+      <section id="submit-confirm" class="ai-approval" hidden>
+        <span class="eyebrow">自動入力の送信の確認</span>
+        <div id="submit-confirmations"></div>
+      </section>
+      <section id="ai-approval" class="ai-approval" hidden>
+        <span class="eyebrow">AIから入力依頼</span>
+        <div id="ai-requests"></div>
+      </section>
+      <section id="password-capture" class="ai-approval">
+        <span class="eyebrow">鍵ハブによる保存候補</span>
+        <p id="password-capture-status" class="privacy-note"></p>
+        <button id="password-capture-toggle" class="secondary" type="button" disabled>このサイトを許可</button>
+        <p id="password-capture-pending" class="privacy-note" hidden></p>
+        <button id="password-capture-open-vault" class="secondary" type="button" hidden>鍵ハブで候補を確認</button>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite">候補を確認しています…</p>
+      <button id="open-vault-register" class="secondary" type="button" hidden>鍵ハブを開いて登録</button>
+      <p class="shortcut-note">Auto-Type: <kbd id="autotype-key"></kbd></p>
+      <div id="candidates" class="candidates"></div>
+      <section id="macro-record" class="macro-record" hidden>
+        <span class="eyebrow">ログイン手順の記録 (Auto-Type マクロ)</span>
+        <div id="macro-record-body"></div>
+      </section>
+      <button id="open-options" class="secondary" type="button">接続設定</button>
+    </main>
+    <script src="popup.js" type="module"></script>
+    <script src="password-capture-popup.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Identity-only package for key-vault-passkey-provider.exe (Windows passkey provider, 段 2).
+  The files stay where the NSIS setup put them (ExternalLocation = the install folder).
+  Windows registers it with: Add-AppxPackage -Register AppxManifest.xml -ExternalLocation <install folder>
+  An unsigned package may not declare executable activation (0x80073D2B, measured 2026-12-04), so
+  this registration needs Developer Mode until the package is signed.
+  The CLSID must equal PLUGIN_CLSID in src/passkey_plugin_ctap.rs; Publisher and Name must equal
+  passkey-provider.exe.manifest.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  IgnorableNamespaces="uap uap10 rescap desktop6 com">
+  <Identity Name="Ryuko.KeyVault.PasskeyProvider" Publisher="CN=Ryuko Key Vault" Version="1.0.1.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>KagiHub</DisplayName>
+    <PublisherDisplayName>T0y-9n</PublisherDisplayName>
+    <Logo>passkey-package\logo.png</Logo>
+    <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+    <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.26100.0" MaxVersionTested="10.0.26200.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="ja-jp" />
+  </Resources>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+  <Applications>
+    <Application Id="PasskeyProvider" Executable="key-vault-passkey-provider.exe" uap10:TrustLevel="mediumIL" uap10:RuntimeBehavior="win32App">
+      <uap:VisualElements DisplayName="KagiHub" Description="KagiHub passkey provider" BackgroundColor="transparent"
+        Square150x150Logo="passkey-package\logo.png" Square44x44Logo="passkey-package\logo.png" AppListEntry="none" />
+      <Extensions>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="key-vault-passkey-provider.exe" Arguments="-PluginActivated" DisplayName="KagiHub">
+              <com:Class Id="6B1F4A52-2D7E-4C39-8F0A-9E3C5D71B204" DisplayName="KagiHub" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

@@ -1,0 +1,39 @@
+{
+  "name": "@key-vault/credential-broker",
+  "version": "0.2.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "description": "Local MCP-to-browser approval broker for Key Vault",
+  "bin": {
+    "key-vault": "dist/cli.js",
+    "key-vault-broker": "dist/index.js",
+    "key-vault-broker-daemon": "dist/daemon.js",
+    "key-vault-broker-proxy": "dist/mcp-proxy.js",
+    "key-vault-broker-token": "dist/generate-token.js",
+    "key-vault-fill-host": "dist/fill-host.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "token:generate": "tsx src/generate-token.ts",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "lint": "oxlint src test",
+    "audit": "npm audit --omit=dev"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "oxlint": "^1.75.0",
+    "tsx": "^4.23.12",
+    "typescript": "~6.0.2",
+    "vitest": "^4.1.12"
+  }
+}

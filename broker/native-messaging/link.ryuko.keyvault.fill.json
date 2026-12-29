@@ -1,0 +1,9 @@
+{
+  "name": "link.ryuko.keyvault.fill",
+  "description": "Key Vault use_only fill",
+  "path": "FILL_HOST_PATH",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://ldpehloghmdpjckjofcmliembdjnhmkb/"
+  ]
+}

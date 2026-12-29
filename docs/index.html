@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KagiHub keeps passwords, passkeys, one-time codes and notes in an encrypted vault on your Windows PC.">
+  <title>KagiHub — An encrypted password vault for Windows</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173f32'/%3E%3Cpath fill='%23d9efe3' d='M39 20a11 11 0 1 0-7 19v9h7v-4h5v-6h-9v-2a11 11 0 0 0 4-16Zm-7 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-layout">
+      <a class="brand" href="#top">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="#173f32"/>
+          <path fill="#d9efe3" d="M39 20a11 11 0 1 0-7 19v9h7v-4h5v-6h-9v-2a11 11 0 0 0 4-16Zm-7 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/>
+        </svg>
+        KagiHub
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#why">Why</a>
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="#start">Get started</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <a class="language" href="ja/index.html" hreflang="ja" lang="ja">日本語</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Password manager for Windows</p>
+          <h1 id="hero-title">Your passwords,<br>on your own PC.</h1>
+          <p class="intro">Let an AI sign in for you without showing it your ID or password. Logins and passkeys stay in an encrypted vault, with no account or server needed.</p>
+          <a class="primary" href="https://github.com/T0y-9n/kagihub/releases">Download <span aria-hidden="true">↗</span></a>
+          <p class="release-line">Free, for Windows 11 (64-bit). <a href="#start">See how to start</a></p>
+        </div>
+        <figure class="hero-visual">
+          <a class="shot-link" href="images/vault.webp" aria-label="View the personal vault screenshot at full size">
+            <img src="images/vault.webp" width="2880" height="1800" fetchpriority="high" alt="Personal vault with folders on the left, saved logins in the middle and a selected login’s hidden password and one-time code on the right.">
+          </a>
+          <figcaption>Personal vault <span>App screenshot with sample data</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section" id="why" aria-labelledby="why-title">
+      <div class="section-head">
+        <h2 id="why-title">Why KagiHub?</h2>
+        <p>Let an AI do the work without giving it your passwords, and keep the vault in your own hands.</p>
+      </div>
+      <article class="why-lead">
+        <div>
+          <h3>Let an AI sign in without showing it your ID or password</h3>
+          <p>Ask an AI to do something in your browser and sooner or later it needs to log in. With KagiHub, you don’t paste a password into the chat. Once you approve, KagiHub puts the ID and password straight into the site’s login form. Card details for a checkout page work the same way, and KagiHub does not place the order.</p>
+        </div>
+        <ol class="why-flow">
+          <li><strong>The AI asks.</strong> It says only which site it wants to sign in to.</li>
+          <li><strong>You approve.</strong> Check the request on your screen and decide.</li>
+          <li><strong>KagiHub fills it in.</strong> The AI gets back only whether it worked.</li>
+        </ol>
+        <p class="why-note">Works with AI tools that support MCP, through the Chrome or Edge extension. If the AI can read the page, it may still see what the page shows, including an ID in the form or anything after you sign in.</p>
+      </article>
+      <div class="why-grid">
+        <article>
+          <h3>No account to create</h3>
+          <p>The vault lives on your PC. By default it takes both your passphrase and your key file to open, so stealing just one of them is not enough.</p>
+        </article>
+        <article>
+          <h3>Unlock with a fingerprint or a YubiKey</h3>
+          <p>Register Windows Hello (fingerprint, face or PIN) or a security key such as the YubiKey 5 series. We opened a vault with a real YubiKey 5C NFC to check it.</p>
+        </article>
+        <article>
+          <h3>My Number card unlock <span class="tag">Japan only</span></h3>
+          <p>People in Japan can open the vault with their national My Number card and a card reader. This is offered only while the app is shown in Japanese.</p>
+        </article>
+        <article>
+          <h3>Sync through your own server</h3>
+          <p>Using several devices? Nothing passes through a server run by the publisher. Ordinary web hosting can work if it meets the requirements, and item contents are encrypted before they are sent. The server files are part of the source code.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="features" aria-labelledby="features-title">
+      <div class="section-head">
+        <h2 id="features-title">Bring your logins together.</h2>
+        <p>Move the passwords you already have, organize them in folders and find what you need in the vault.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>Import what you already have</h3>
+            <p>Bring in exports from KeePass (.kdbx, XML or CSV), 1Password (.1pux), Bitwarden (JSON) and browsers (CSV). Review the items and choose where each one goes. The app reads the export on your PC.</p>
+          </div>
+          <a class="shot-link shot-zoom zoom-import" href="images/import.webp" aria-label="View the import screenshot at full size">
+            <img src="images/import.webp" width="2880" height="1800" loading="lazy" alt="Import preview with checkboxes for individual logins and controls for choosing each item’s destination.">
+          </a>
+        </article>
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>Save the details you need</h3>
+            <p>Keep a site address, username, password and one-time code together. Add notes and group entries into folders. A title is all you need to start a new item.</p>
+          </div>
+          <a class="shot-link shot-zoom zoom-new" href="images/new-entry.webp" aria-label="View the new item screenshot at full size">
+            <img src="images/new-entry.webp" width="2880" height="1800" loading="lazy" alt="New item dialog for adding a login to the vault.">
+          </a>
+        </article>
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>Make a password as you add an item</h3>
+            <p>Generate a password right in the new item form and use it for that login.</p>
+          </div>
+          <a class="shot-link shot-zoom zoom-generator" href="images/generator.webp" aria-label="View the password generator screenshot at full size">
+            <img src="images/generator.webp" width="2880" height="1800" loading="lazy" alt="Password generator with text, passphrase and PIN options, a length slider and a hidden candidate password.">
+          </a>
+        </article>
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>Find passwords worth changing</h3>
+            <p>Check for weak and reused passwords on your PC. Separate checks for exposed passwords and email addresses connect to an outside service.</p>
+          </div>
+          <a class="shot-link shot-zoom zoom-check" href="images/security-check.webp" aria-label="View the password check screenshot at full size">
+            <img src="images/security-check.webp" width="2880" height="1800" loading="lazy" alt="Security check screen with categories for weak and reused passwords.">
+          </a>
+        </article>
+      </div>
+      <aside class="signin" aria-labelledby="signin-title">
+        <h3 id="signin-title">Sign in from your browser</h3>
+        <div>
+          <p>Fill login forms in Chrome or Edge while the vault is open. The extension checks the site address against the entry, including any related addresses you registered. For now, the extension can only be loaded in developer mode.</p>
+          <p>On Windows 11 version 24H2 or later, KagiHub can store passkeys and use them to sign in to sites that support them. Windows Developer Mode is required while the installer is unsigned.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="security" id="security" aria-labelledby="security-title">
+      <div class="wrap section">
+        <div class="security-layout">
+          <div>
+            <p class="eyebrow">Vault security</p>
+            <h2 id="security-title">A passphrase and a key file.</h2>
+            <p class="intro">You normally need both to open the vault. The items on disk and in backups are encrypted with AES-256-GCM.</p>
+            <p>The vault locks after five idle minutes by default, and when the PC locks or sleeps. Copied passwords are cleared from the clipboard after 30 seconds by default.</p>
+          </div>
+          <figure class="security-visual">
+            <a class="shot-link shot-zoom zoom-locked" href="images/locked.webp" aria-label="View the unlock screenshot at full size">
+              <img src="images/locked.webp" width="2880" height="1800" loading="lazy" alt="Unlock screen with a passphrase field, key file picker and recovery sheet options.">
+            </a>
+            <figcaption>Unlocking the vault</figcaption>
+          </figure>
+        </div>
+        <div class="security-notes">
+          <div>
+            <h3>Keep a way back in</h3>
+            <p>The recovery sheet can restore the key file. It cannot restore the passphrase. Without both keys or another unlock method you set up beforehand, the author cannot reopen your vault for you.</p>
+          </div>
+          <div>
+            <h3>Know what encryption covers</h3>
+            <p>Malware on your PC may read what you type or see while the vault is open. A weak passphrase is risky if the key file is stolen too. KagiHub has not had an external security audit.</p>
+          </div>
+          <div>
+            <h3>Choose how you unlock</h3>
+            <p>After opening the vault, you can register Windows Hello (fingerprint, face or PIN), a security key such as a YubiKey, or a My Number card (Japan only). These open the vault. A passkey saved in the vault signs you in to a website.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section privacy-layout" aria-labelledby="privacy-title">
+      <div>
+        <h2 id="privacy-title">What leaves your PC?</h2>
+        <p class="intro">KagiHub collects no usage or advertising data. Your vault can stay on one PC. Here’s what to know if you use online features.</p>
+      </div>
+      <div class="disclosures">
+        <details>
+          <summary>Breach and two-factor checks</summary>
+          <p>The app can fetch lists of breached sites and sites with two-factor authentication while the vault is open. Both can be turned off. Once published, the app also looks up the latest version number on GitHub once a day. That can be turned off too, and your version number is not sent. If you run an exposed-password check, Have I Been Pwned receives the first five characters of a SHA-1 hash of the password. The email breach check is off by default and sends the address itself and your API key when used. Outside services can see your IP address.</p>
+        </details>
+        <details>
+          <summary>Sync through a server you run</summary>
+          <p>For multi-device sync, set up a Node server with Docker or a PHP server with MariaDB. Both need HTTPS. The server files are in the source code, not in the app installer.</p>
+          <p>Items are encrypted before sending. The server administrator can see metadata such as user email addresses, device names, update times and data sizes. In an organization, the Owner can open the personal vaults of staff they invited. Revoking a device stops sync but cannot erase its existing data.</p>
+        </details>
+        <details>
+          <summary>Share links and connected apps</summary>
+          <p>Share links send encrypted content, its expiry and the number of permitted views to storage you choose. Anyone with the link can open it within those limits unless you add a passphrase. Share that passphrase separately. The storage also serves the page that opens the link, so whoever runs it could change that page and read the contents. Use storage you trust.</p>
+          <p>Connections to other apps or AI require your approval and can be revoked. The AI tools wait for your approval before filling a login and do not return the password. If you let an AI use the command-line tool to retrieve a value, it can read that value. An AI that runs commands or controls the screen on your PC can do what you can do there, including approving.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="start-band" id="start" aria-labelledby="start-title">
+      <div class="wrap section">
+        <div class="section-head">
+          <h2 id="start-title">Set up your first vault.</h2>
+          <p>Made for Windows. Development and testing use 64-bit Windows 11.</p>
+        </div>
+        <div class="start-layout">
+          <ol class="steps">
+            <li><div><h3>Create a new vault</h3><p>Enter a vault passphrase of at least 12 characters twice. Draw on the pad, then create and save your key file.</p></div></li>
+            <li><div><h3>Save a way to recover</h3><p>Print the recovery sheet. Keep it and a copy of the key file off the PC, separate from the passphrase. Select the saved key file to confirm it, then press “Create vault”.</p></div></li>
+            <li><div><h3>Add your logins and make a backup</h3><p>Add an item to the personal vault or import an export file. Once you verify the import, remove any unencrypted CSV or JSON export. Save an encrypted <code>.kvault</code> backup to another drive. To restore it, use the passphrase and key file from when you made it.</p></div></li>
+          </ol>
+          <figure class="start-visual">
+            <a class="shot-link shot-zoom zoom-start" href="images/start.webp" aria-label="View the first screen screenshot at full size">
+              <img src="images/start.webp" width="2880" height="1800" loading="lazy" alt="KagiHub’s first screen, with options to create a new vault, join a company vault or restore a backup.">
+            </a>
+            <figcaption>First screen in KagiHub</figcaption>
+          </figure>
+        </div>
+        <div class="availability">
+          <div>
+            <h3>Free of charge</h3>
+            <p>The installer, the source code and a place for questions are at <a href="https://github.com/T0y-9n/kagihub">github.com/T0y-9n/kagihub</a>. The app tells you when a new version is out and opens the download page. The installer is not signed for now, so Windows may warn about an unknown publisher.</p>
+          </div>
+          <div>
+            <h3>Other platforms</h3>
+            <p>Windows 10 has not been checked. There are no Mac or Linux packages, and the iPhone and Android apps are not finished.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-head">
+        <h2 id="roadmap-title">What comes next?</h2>
+        <p>KagiHub is still being prepared for its first public release. This is the order we plan to work in.</p>
+      </div>
+      <ol class="roadmap">
+        <li>
+          <h3>Before the first release</h3>
+          <p>What has to be ready first.</p>
+          <ul>
+            <li>A download page and the source code on GitHub</li>
+            <li>A place to ask questions, and a contact for security problems</li>
+            <li>A full install and upgrade check, including Windows 10</li>
+          </ul>
+        </li>
+        <li>
+          <h3>After the release</h3>
+          <p>Work that has started or follows directly from it.</p>
+          <ul>
+            <li>Finish the iPhone app</li>
+            <li>A simpler setup for the sync server</li>
+            <li>Sync for larger vaults with many attachments</li>
+            <li>Step-by-step guides for connecting an AI</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Under consideration</h3>
+          <p>Ideas we have not decided on yet.</p>
+          <ul>
+            <li>An Android app</li>
+            <li>Mac and Linux versions</li>
+            <li>Opening share links in the app instead of a web page</li>
+            <li>An outside security review</li>
+          </ul>
+        </li>
+      </ol>
+      <p class="roadmap-note">There are no dates, and the order may change. Anything listed here is not in the app yet.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-layout">
+      <div>
+        <p class="footer-brand">KagiHub</p>
+        <p>GNU General Public License, version 3 or later. Distributed without warranty.</p>
+        <p>Keep the credit “Based on KagiHub (鍵ハブ) by T0y-9n” when redistributing. Provide the source under the same GPL and identify modifications and their date. Third-party components keep their own licenses.</p>
+      </div>
+      <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

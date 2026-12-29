@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <title>鍵ハブの共有リンク</title>
+  <link rel="stylesheet" href="/r/receiver.css">
+  <script src="/r/argon2.js" defer></script>
+  <script type="module" src="/r/receiver.js"></script>
+</head>
+<body>
+  <main id="share-app">
+    <h1>共有された項目</h1>
+    <p id="share-status">確かめています…</p>
+    <form id="share-form" autocomplete="off">
+      <label id="share-pass-row" hidden>合言葉
+        <input name="passphrase" type="password" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="submit" disabled>開く</button>
+    </form>
+    <div id="share-result" hidden></div>
+    <details class="share-note">
+      <summary>詳しく</summary>
+      <p>共有された内容はブラウザー内で復号します。鍵はリンクの # の後ろにだけあり、置き場には届きません。置き場はこの画面のプログラムを配信するため、運営者を信頼できる置き場のリンクだけを開いてください。</p>
+    </details>
+  </main>
+</body>
+</html>

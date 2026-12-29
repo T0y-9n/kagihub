@@ -1,0 +1,16 @@
+:root { color-scheme: dark; font-family: "Segoe UI", "Yu Gothic UI", sans-serif; color: #eaf2ee; background: #0e1512; }
+body { margin: 0; }
+main { max-width: 660px; margin: 8vh auto; padding: 32px; }
+.eyebrow { color: #73d9aa; font-size: 12px; font-weight: 700; letter-spacing: .16em; }
+h1 { margin: 10px 0; font-size: 32px; }
+p { color: #a8bbb2; line-height: 1.7; }
+.desktop-code { display: block; margin: 12px 0; font-size: 40px; font-weight: 700; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+label { display: grid; gap: 8px; margin: 28px 0 14px; font-weight: 650; }
+input, select { padding: 13px 14px; color: inherit; background: #17211d; border: 1px solid #3a4c44; border-radius: 9px; font: inherit; }
+button { padding: 11px 24px; color: #092017; background: #7fe0b1; border: 0; border-radius: 9px; font: inherit; font-weight: 750; cursor: pointer; }
+.secondary { color: #d8ebe2; background: #25342d; border: 1px solid #496158; }
+section { margin-top: 40px; padding: 20px; background: #141e1a; border: 1px solid #2d3c36; border-radius: 12px; }
+code { display: block; padding: 12px; overflow-wrap: anywhere; color: #ccebdd; background: #0d1411; border-radius: 7px; }
+.ai-settings { margin: 28px 0 18px; }.ai-settings h2 { margin: 8px 0; }.ai-settings label { margin: 18px 0 10px; }.toggle { display: flex; align-items: center; grid-template-columns: auto 1fr; }.toggle input { width: 18px; height: 18px; accent-color: #7fe0b1; }.disabled { opacity: .48; }.security-note { margin: 8px 0 0; font-size: 12px; }
+.app-origin-warning { padding: 12px 16px; border: 1px solid #b98f43; border-radius: 9px; background: #3b2c14; }
+.app-origin-warning p { margin: 0 0 9px; color: #ffdb9b; }

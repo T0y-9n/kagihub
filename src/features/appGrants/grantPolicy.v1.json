@@ -1,0 +1,14 @@
+{
+  "configVersion": 1,
+  "appGrant": {
+    "defaultTtlSeconds": 7776000,
+    "maxTtlSeconds": 31536000
+  },
+  "commanderRootGrant": {
+    "maxTtlSeconds": 28800
+  },
+  "credentialCapability": {
+    "ttlSeconds": 60,
+    "maxUses": 1
+  }
+}

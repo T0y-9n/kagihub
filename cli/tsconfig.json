@@ -1,0 +1,10 @@
+{
+  "extends": "../broker/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "outDir": "dist",
+    "noEmit": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src/cli.ts", "src/main.ts", "src/format.ts", "src/token-store.ts", "../broker/src/**/*.ts"]
+}

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="鍵ハブは、パスワードやパスキー、ワンタイムコード、メモを Windows PC の暗号化した金庫にしまうアプリです。">
+  <title>鍵ハブ（KagiHub）— Windows 用のパスワード金庫</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173f32'/%3E%3Cpath fill='%23d9efe3' d='M39 20a11 11 0 1 0-7 19v9h7v-4h5v-6h-9v-2a11 11 0 0 0 4-16Zm-7 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="wrap header-layout">
+      <a class="brand" href="#top">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="#173f32"/>
+          <path fill="#d9efe3" d="M39 20a11 11 0 1 0-7 19v9h7v-4h5v-6h-9v-2a11 11 0 0 0 4-16Zm-7 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/>
+        </svg>
+        鍵ハブ
+      </a>
+      <nav class="main-nav" aria-label="ページ内の案内">
+        <a href="#why">選ぶ理由</a>
+        <a href="#features">できること</a>
+        <a href="#security">守りのしくみ</a>
+        <a href="#start">始め方</a>
+        <a href="#roadmap">これから</a>
+        <a href="support.html">寄付</a>
+      </nav>
+      <a class="language" href="../index.html" hreflang="en" lang="en">English</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Windows 用パスワード管理アプリ</p>
+          <h1 id="hero-title">パスワードは、<br>自分の PC の金庫へ。</h1>
+          <p class="intro">AI にログインを任せても、ID とパスワードは見せません。ログイン情報やパスキーは暗号化して手元に保管。会員登録もサーバーも要りません。</p>
+          <a class="primary" href="https://github.com/T0y-9n/kagihub/releases">ダウンロードする <span aria-hidden="true">↗</span></a>
+          <p class="release-line">無料。Windows 11（64 ビット）用です。<a href="#start">始め方を見る</a></p>
+        </div>
+        <figure class="hero-visual">
+          <a class="shot-link" href="../images/vault.webp" aria-label="個人の金庫の画面を原寸で見る">
+            <img src="../images/vault.webp" width="2880" height="1800" fetchpriority="high" alt="個人の金庫。左にフォルダ、中央にログインの一覧、右に選んだ項目の伏せ字のパスワードとワンタイムコードが並ぶ。">
+          </a>
+          <figcaption>個人の金庫 <span>サンプルデータを使った実画面</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section" id="why" aria-labelledby="why-title">
+      <div class="section-head">
+        <h2 id="why-title">鍵ハブを選ぶ理由</h2>
+        <p>AI に仕事を任せても、パスワードは渡さない。金庫は自分の手元に置く。そのための作りです。</p>
+      </div>
+      <article class="why-lead">
+        <div>
+          <h3>AI に ID もパスワードも見せずに、ログインを任せられる</h3>
+          <p>AI にブラウザの作業を頼むと、途中でログインが必要になります。鍵ハブなら、パスワードをチャットに貼る必要はありません。あなたが許可すると、鍵ハブが ID とパスワードをサイトの入力欄へ直接入れます。支払い画面のカード情報も同じ流れで渡せ、注文の確定はしません。</p>
+        </div>
+        <ol class="why-flow">
+          <li><strong>AI が頼む</strong> 「このサイトにログインしたい」とだけ伝えます。</li>
+          <li><strong>あなたが許可する</strong> 頼まれた内容を画面で確かめて決めます。</li>
+          <li><strong>鍵ハブが入力する</strong> AI に返るのは、入力できたかどうかの結果だけです。</li>
+        </ol>
+        <p class="why-note">MCP に対応した AI と、Chrome か Edge の拡張機能を使います。AI がページを読める場合、ログイン後の画面や、入力欄に表示された ID は AI にも見えることがあります。</p>
+      </article>
+      <div class="why-grid">
+        <article>
+          <h3>会員登録なしで使える</h3>
+          <p>金庫は自分の PC にあります。標準ではパスフレーズと鍵ファイルの両方で開くので、どちらか一方を盗まれただけでは開きません。</p>
+        </article>
+        <article>
+          <h3>指紋でも、YubiKey でも開ける</h3>
+          <p>Windows Hello（指紋・顔・PIN）と、YubiKey 5 などのセキュリティキーを登録できます。YubiKey 5C NFC の実物で、金庫が開くことを確かめました。</p>
+        </article>
+        <article>
+          <h3>マイナンバーカードで開ける <span class="tag">日本専用</span></h3>
+          <p>日本のマイナンバーカードとカードリーダーで金庫を開けます。アプリの表示が日本語のときだけ使える機能です。</p>
+        </article>
+        <article>
+          <h3>同期先は自分のサーバー</h3>
+          <p>複数の端末で使うときも、発行元のサーバーは通りません。条件が合えば一般的なレンタルサーバーにも置け、項目の中身は送る前に暗号化します。サーバー用ファイルはソースコードの中に在ります。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="features" aria-labelledby="features-title">
+      <div class="section-head">
+        <h2 id="features-title">ログイン情報をひとつの金庫に</h2>
+        <p>いま使っているパスワードを移し、フォルダで整理して、必要なときに取り出せます。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>いまあるパスワードを取り込む</h3>
+            <p>KeePass（.kdbx、XML、CSV）、1Password（.1pux）、Bitwarden（JSON）、ブラウザの CSV から取り込めます。取り込む項目と保存先を確認してから実行します。ファイルを読むのは手元の PC だけです。</p>
+          </div>
+          <a class="shot-link shot-zoom zoom-import" href="../images/import.webp" aria-label="取り込みの画面を原寸で見る">
+            <img src="../images/import.webp" width="2880" height="1800" loading="lazy" alt="取り込み前の確認画面。項目ごとに取り込むかどうかと、どこへ保存するかを選べる。">
+          </a>
+        </article>
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>必要な情報をまとめて登録</h3>
+            <p>サイトのアドレス、ユーザー名、パスワード、ワンタイムコードをひとまとめに。メモも残せて、フォルダで整理できます。項目を作るときに必須なのは名前だけです。</p>
+          </div>
+          <a class="shot-link shot-zoom zoom-new" href="../images/new-entry.webp" aria-label="項目を追加する画面を原寸で見る">
+            <img src="../images/new-entry.webp" width="2880" height="1800" loading="lazy" alt="新しいログイン情報を金庫に登録するための入力画面。">
+          </a>
+        </article>
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>登録するその場でパスワードを作る</h3>
+            <p>項目の追加画面でパスワードを生成し、そのまま新しいログインに使えます。</p>
+          </div>
+          <a class="shot-link shot-zoom zoom-generator" href="../images/generator.webp" aria-label="パスワード生成の画面を原寸で見る">
+            <img src="../images/generator.webp" width="2880" height="1800" loading="lazy" alt="パスワード生成画面。文字・パスフレーズ・PIN の切り替え、長さの調整、伏せ字の候補が表示されている。">
+          </a>
+        </article>
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>変えたほうがいいパスワードを見つける</h3>
+            <p>弱いパスワードや使い回しを手元の PC で点検できます。パスワードやメールアドレスが漏えいしていないかを照合する機能は別にあり、外部サービスに接続します。</p>
+          </div>
+          <a class="shot-link shot-zoom zoom-check" href="../images/security-check.webp" aria-label="パスワード点検の画面を原寸で見る">
+            <img src="../images/security-check.webp" width="2880" height="1800" loading="lazy" alt="弱いパスワードや使い回しを確認するセキュリティ点検画面。">
+          </a>
+        </article>
+      </div>
+      <aside class="signin" aria-labelledby="signin-title">
+        <h3 id="signin-title">ブラウザでログイン</h3>
+        <div>
+          <p>金庫を開いている間は、Chrome や Edge のログイン欄に自動入力できます。拡張機能は、関連サイトとして自分で登録したアドレスも含め、入力先を項目のアドレスと照合します。いまは拡張機能をブラウザの開発者モードで読み込む形だけです。</p>
+          <p>Windows 11 の 24H2 以降では、対応サイトのパスキーを鍵ハブに保存してログインできます。インストーラに署名が付くまでは、Windows の開発者モードをオンにする必要があります。</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="security" id="security" aria-labelledby="security-title">
+      <div class="wrap section">
+        <div class="security-layout">
+          <div>
+            <p class="eyebrow">金庫の守り</p>
+            <h2 id="security-title">ふたつの鍵で開く</h2>
+            <p class="intro">金庫を開くには、金庫パスフレーズと鍵ファイルの両方を使います。PC に保存した項目もバックアップも、AES-256-GCM で暗号化します。</p>
+            <p>初期設定では、操作しないまま 5 分が経つか、PC をロックまたはスリープさせると金庫が閉まります。コピーしたパスワードは、既定で 30 秒後にクリップボードから消えます。</p>
+          </div>
+          <figure class="security-visual">
+            <a class="shot-link shot-zoom zoom-locked" href="../images/locked.webp" aria-label="金庫を開く画面を原寸で見る">
+              <img src="../images/locked.webp" width="2880" height="1800" loading="lazy" alt="金庫を開く画面。パスフレーズの入力欄、鍵ファイルの選択、回復シートを使う操作がある。">
+            </a>
+            <figcaption>金庫を開く画面</figcaption>
+          </figure>
+        </div>
+        <div class="security-notes">
+          <div>
+            <h3>開けなくなったときに備える</h3>
+            <p>回復シートで戻せるのは鍵ファイルです。パスフレーズは戻せません。鍵がそろわず、ほかの開け方も登録していなければ、作者にも金庫を開けられません。</p>
+          </div>
+          <div>
+            <h3>暗号化で守れる範囲</h3>
+            <p>金庫が開いているときに PC が乗っ取られると、画面や入力を読まれるおそれがあります。弱いパスフレーズと鍵ファイルを一緒に盗まれた場合も危険です。外部の専門家による監査は受けていません。</p>
+          </div>
+          <div>
+            <h3>ほかの開け方を登録する</h3>
+            <p>金庫を開いたあと、Windows Hello（指紋・顔・PIN）、YubiKey などのセキュリティキー、マイナンバーカード（日本専用）を登録できます。どれも金庫を開くためのものです。サイトには、金庫に保存したパスキーでログインします。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section privacy-layout" aria-labelledby="privacy-title">
+      <div>
+        <h2 id="privacy-title">PC の外に出る情報</h2>
+        <p class="intro">利用状況や広告のための情報は集めません。金庫は 1 台の PC だけで使えます。オンラインの機能を使うときは、次の情報が外部に伝わります。</p>
+      </div>
+      <div class="disclosures">
+        <details>
+          <summary>漏えい照合と二段階認証の情報</summary>
+          <p>金庫を開いている間は、漏えいしたサイトと二段階認証に対応したサイトの一覧を取得することがあります。どちらも設定で止められます。公開した後は、GitHub で最新の版の番号を 1 日 1 回確かめます。これも設定で止められ、お使いの版の番号は送りません。パスワードの漏えい照合を実行すると、Have I Been Pwned にパスワードのハッシュ（SHA-1）の先頭 5 文字を送ります。メールアドレスの照合は初めは無効です。有効にして実行すると、アドレスそのものと API キーを送ります。通信先には接続元の IP アドレスが伝わります。</p>
+        </details>
+        <details>
+          <summary>自分で用意したサーバーで同期する</summary>
+          <p>複数の端末を同期するには、Docker で動く Node 版か、MariaDB を使う PHP 版を用意します。どちらも HTTPS が必要です。サーバー用ファイルはインストーラではなく、ソースコードの中に在ります。</p>
+          <p>項目の中身は暗号化してから送ります。サーバーの管理者には利用者のメールアドレスや端末名、更新日時、データの大きさなどが見えます。組織の所有者（Owner）は、招いた職員の個人の金庫を開けます。端末を失効させると同期は止まりますが、その端末に残ったデータは遠隔で消せません。</p>
+        </details>
+        <details>
+          <summary>共有リンクと、ほかのアプリとの接続</summary>
+          <p>共有リンクを作ると、暗号化した中身、期限、開ける回数が、指定した置き場に送られます。合言葉を付けなければ、リンクを知る人は期限と回数の範囲で開けます。合言葉はリンクとは別の方法で渡してください。リンクを開く画面も置き場が配るので、置き場を動かす人は画面を書き換えて中身を読めます。信じられる置き場を使ってください。</p>
+          <p>ほかのアプリや AI をつなぐときは承認が必要で、あとから取り消せます。AI 用の機能は、ログイン欄に入力する前に承認を待ち、パスワードの値は返しません。AI にコマンドラインツールで値を取り出させると、その値は AI にも見えます。PC でコマンドや画面の操作を任せた AI は、承認も含めて、あなたと同じ事ができます。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="start-band" id="start" aria-labelledby="start-title">
+      <div class="wrap section">
+        <div class="section-head">
+          <h2 id="start-title">最初の金庫を作る</h2>
+          <p>Windows 用のアプリです。開発と動作確認には Windows 11（64 ビット）を使っています。</p>
+        </div>
+        <div class="start-layout">
+          <ol class="steps">
+            <li><div><h3>新しく金庫を作る</h3><p>12 文字以上の金庫パスフレーズを 2 回入力します。画面のパッドに線を描き、鍵ファイルを作って保存します。</p></div></li>
+            <li><div><h3>開けなくなったときに備える</h3><p>回復シートを印刷します。シートと鍵ファイルの写しは PC の外に、パスフレーズとは別に保管してください。保存した鍵ファイルを選んで確認し、「二重鍵で金庫を作成」を押します。</p></div></li>
+            <li><div><h3>ログイン情報を入れて、バックアップする</h3><p>個人の金庫に新しく登録するか、ほかのアプリから書き出したファイルを取り込みます。取り込みを確認したら、暗号化されていない CSV や JSON は削除します。暗号化したバックアップ（<code>.kvault</code>）を別のドライブに保存してください。復元には、バックアップを作った時点のパスフレーズと鍵ファイルを使います。</p></div></li>
+          </ol>
+          <figure class="start-visual">
+            <a class="shot-link shot-zoom zoom-start" href="../images/start.webp" aria-label="起動直後の画面を原寸で見る">
+              <img src="../images/start.webp" width="2880" height="1800" loading="lazy" alt="鍵ハブの最初の画面。新しい金庫を作る、会社の金庫に参加する、バックアップから復元する、の三つから選べる。">
+            </a>
+            <figcaption>鍵ハブの最初の画面</figcaption>
+          </figure>
+        </div>
+        <div class="availability">
+          <div>
+            <h3>無料で使えます</h3>
+            <p>インストーラ、ソースコード、質問の窓口は <a href="https://github.com/T0y-9n/kagihub">github.com/T0y-9n/kagihub</a> に在ります。新しい版が出るとアプリがお知らせし、ダウンロードのページを開けます。いまはインストーラに署名が無いため、Windows が発行元不明の警告を出すことがあります。</p>
+          </div>
+          <div>
+            <h3>ほかの環境での利用</h3>
+            <p>Windows 10 は未確認です。Mac・Linux 向けの配布物はなく、iPhone・Android のアプリは未完成です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-head">
+        <h2 id="roadmap-title">これからの予定</h2>
+        <p>鍵ハブは、最初の公開に向けて準備しているところです。次の順に進める予定です。</p>
+      </div>
+      <ol class="roadmap">
+        <li>
+          <h3>最初の公開まで</h3>
+          <p>ダウンロードできるようにする前に整える物です。</p>
+          <ul>
+            <li>GitHub のダウンロードの頁とソースコード</li>
+            <li>質問の窓口と、安全の問題の連絡先</li>
+            <li>Windows 10 も含めた、導入と更新の通しの確認</li>
+          </ul>
+        </li>
+        <li>
+          <h3>公開の後</h3>
+          <p>もう始めている物と、その続きです。</p>
+          <ul>
+            <li>iPhone アプリの仕上げ</li>
+            <li>同期サーバーの簡単な入れ方</li>
+            <li>添付の多い大きな金庫の同期</li>
+            <li>AI のつなぎ方を順に説明する手引き</li>
+          </ul>
+        </li>
+        <li>
+          <h3>考えている物</h3>
+          <p>まだ決めていない案です。</p>
+          <ul>
+            <li>Android アプリ</li>
+            <li>Mac 版と Linux 版</li>
+            <li>共有リンクを、Web の画面ではなくアプリで開く</li>
+            <li>外部の専門家による守りの点検</li>
+          </ul>
+        </li>
+      </ol>
+      <p class="roadmap-note">日付は決めていません。順番は変わることがあります。ここに書いた物は、まだアプリに入っていません。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-layout">
+      <div>
+        <p class="footer-brand">鍵ハブ（KagiHub）</p>
+        <p>GNU GPL 第 3 版以降。保証はありません。</p>
+        <p>再配布する際は「Based on KagiHub (鍵ハブ) by T0y-9n」の表示を残し、同じ GPL でソースコードを提供してください。変更した場合は、その旨と日付を明記してください。外部の部品は、それぞれのライセンスに従います。</p>
+      </div>
+      <a class="back-top" href="#top">ページの先頭へ <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

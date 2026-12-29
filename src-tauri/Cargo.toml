@@ -1,0 +1,119 @@
+[package]
+name = "key-vault-desktop"
+default-run = "key-vault-desktop"
+version = "0.1.90"
+description = "鍵ハブのデスクトップ窓"
+authors = ["Ryuko"]
+license = "GPL-3.0-or-later"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "key_vault_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+adapter-connector = []
+
+# Build this separately so the installer includes it only as a connectors/ resource.
+[[bin]]
+name = "code-rei-adapter-host"
+path = "src/bin/code-rei-adapter-host.rs"
+required-features = ["adapter-connector"]
+
+[[test]]
+name = "adapter_connector"
+path = "tests/adapter_connector.rs"
+required-features = ["adapter-connector"]
+
+[build-dependencies]
+serde_json = "1"
+tauri-build = { version = "2", features = [] }
+
+[dev-dependencies]
+rcgen = { version = "0.13.2", default-features = false, features = ["ring"] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# These two remove the effort of opening the vault at all. Adding only a window would just turn the browser
+# into an app, and the user would still have a reason to go back to KeePass.
+tauri-plugin-autostart = "2"
+# The desktop unlock screen remembers only the user-selected .kvkey path.
+# Tauri's native picker is required because browser File inputs intentionally
+# never expose a reusable absolute path across application restarts.
+tauri-plugin-dialog = "2"
+tauri-plugin-process = "2"
+tauri-plugin-updater = "2"
+minisign-verify = "0.2"
+semver = "1"
+tauri-plugin-notification = "2"
+data-encoding = "2"
+rand = "0.8"
+# Used only for challenge authentication with the broker. Never touches vault contents (broker_client.rs).
+# HMAC is built from sha2 alone, so the hmac crate is not needed (same approach as Mail-Thunder).
+sha2 = "0.10"
+ring = "0.17"
+zeroize = { version = "1", features = ["serde"] }
+jpki-card = { path = "../crates/jpki-card" }
+ureq = { version = "2", default-features = false, features = ["json", "tls", "native-certs"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.7"
+tokio = { version = "1", features = ["macros", "sync", "time"] }
+url = "2"
+# Used only to sign UnlockAttestationV1.
+# Same family as the existing sha2 0.10 / rand_core 0.6 / digest 0.10, so nothing is duplicated.
+# Default features are off. Only signing, verification, key generation and zeroize are needed.
+ed25519-dalek = { version = "2", default-features = false, features = ["std", "zeroize", "rand_core"] }
+
+[target.'cfg(windows)'.dependencies]
+tempfile = "3"
+yubikey-piv = { path = "../crates/yubikey-piv", features = ["certificate"] }
+# Only to seal the broker token with DPAPI. Mail-Thunder treats it the same way, and it is a rendezvous token
+# unrelated to the vault contents, so the same strength is enough.
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Security_Authorization",
+    # my_number_card.rs talks to the My Number card through WinSCard (PC/SC); no new crate.
+    "Win32_Security_Credentials",
+    # broker.rs reads the listening table instead of connecting to a port nobody listens on.
+    "Win32_NetworkManagement_IpHelper",
+    # os_session_lock.rs reads whether the session is locked, to lock the vault with it.
+    "Win32_System_RemoteDesktop",
+    "Win32_System_Power",
+    "Win32_Security_Cryptography",
+    "Win32_Security_Cryptography_Catalog",
+    "Win32_Security_Cryptography_Sip",
+    "Win32_Security_WinTrust",
+    "Win32_Storage_FileSystem",
+    "Win32_System_DataExchange",
+    # startup_timing.rs names the process that started the desktop (its parent in the snapshot).
+    "Win32_System_Diagnostics_ToolHelp",
+    # passkey_plugin_ctap.rs loads the Windows passkey plugin API from webauthn.dll at run time
+    # (it is missing before Windows 11 24H2) and frees the CTAP buffers Windows encodes.
+    "Win32_System_LibraryLoader",
+    "Win32_System_Com",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    # The environment-variable item writes HKCU\Environment and tells running programs it changed (os_env.rs).
+    "Win32_System_Registry",
+    "Win32_System_Pipes",
+    "Win32_System_IO",
+    "Win32_System_SystemInformation",
+    "Win32_UI_Shell",
+    "Win32_System_Threading",
+    "Win32_System_Console",
+    "Win32_System_JobObjects",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

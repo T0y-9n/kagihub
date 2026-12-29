@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<KeePassFile>
+	<Meta>
+		<Generator>KeePass</Generator>
+		<DatabaseName>Key Vault 移行テスト</DatabaseName>
+		<DatabaseNameChanged>2026-08-20T01:02:03Z</DatabaseNameChanged>
+		<DatabaseDescription>Key Vault 取込テスト用 (KeePass 2.x XML 形式)</DatabaseDescription>
+		<DefaultUserName />
+		<MaintenanceHistoryDays>365</MaintenanceHistoryDays>
+		<Color />
+		<MasterKeyChanged>2026-08-20T01:02:03Z</MasterKeyChanged>
+		<MasterKeyChangeRec>-1</MasterKeyChangeRec>
+		<MasterKeyChangeForce>-1</MasterKeyChangeForce>
+		<MemoryProtection>
+			<ProtectTitle>False</ProtectTitle>
+			<ProtectUserName>False</ProtectUserName>
+			<ProtectPassword>True</ProtectPassword>
+			<ProtectURL>False</ProtectURL>
+			<ProtectNotes>False</ProtectNotes>
+		</MemoryProtection>
+		<RecycleBinEnabled>True</RecycleBinEnabled>
+		<RecycleBinUUID>RBRBRBRBRBRBRBRBRBRBRA==</RecycleBinUUID>
+		<RecycleBinChanged>2026-08-20T01:02:03Z</RecycleBinChanged>
+		<EntryTemplatesGroup>AAAAAAAAAAAAAAAAAAAAAA==</EntryTemplatesGroup>
+		<EntryTemplatesGroupChanged>2026-08-20T01:02:03Z</EntryTemplatesGroupChanged>
+		<HistoryMaxItems>10</HistoryMaxItems>
+		<HistoryMaxSize>6291456</HistoryMaxSize>
+		<LastSelectedGroup>AAAAAAAAAAAAAAAAAAAAAA==</LastSelectedGroup>
+		<LastTopVisibleGroup>AAAAAAAAAAAAAAAAAAAAAA==</LastTopVisibleGroup>
+		<Binaries>
+			<Binary ID="0" Compressed="True">H4sIAAAAAAAAA8tIzcnJVyjPL8pJAQCFEUoNCwAAAA==</Binary>
+		</Binaries>
+		<CustomData />
+	</Meta>
+	<Root>
+		<Group>
+			<UUID>AAAAAAAAAAAAAAAAAAAAAQ==</UUID>
+			<Name>Key Vault 移行テスト</Name>
+			<Notes />
+			<IconID>49</IconID>
+			<Times>
+				<CreationTime>2026-08-20T01:02:03Z</CreationTime>
+				<LastModificationTime>2026-08-20T01:02:03Z</LastModificationTime>
+				<LastAccessTime>2026-08-20T01:02:03Z</LastAccessTime>
+				<ExpiryTime>2026-08-20T01:02:03Z</ExpiryTime>
+				<Expires>False</Expires>
+				<UsageCount>0</UsageCount>
+				<LocationChanged>2026-08-20T01:02:03Z</LocationChanged>
+			</Times>
+			<IsExpanded>True</IsExpanded>
+			<DefaultAutoTypeSequence />
+			<EnableAutoType>null</EnableAutoType>
+			<EnableSearching>null</EnableSearching>
+			<LastTopVisibleEntry>AAAAAAAAAAAAAAAAAAAAAA==</LastTopVisibleEntry>
+			<Entry>
+				<UUID>cm9vdC1lbnRyeS0wMDAwMDE=</UUID>
+				<IconID>0</IconID>
+				<ForegroundColor />
+				<BackgroundColor />
+				<OverrideURL />
+				<Tags />
+				<Times>
+					<CreationTime>2026-08-01T00:00:00Z</CreationTime>
+					<LastModificationTime>2026-08-02T00:00:00Z</LastModificationTime>
+					<LastAccessTime>2026-08-02T00:00:00Z</LastAccessTime>
+					<ExpiryTime>2026-08-02T00:00:00Z</ExpiryTime>
+					<Expires>False</Expires>
+					<UsageCount>1</UsageCount>
+					<LocationChanged>2026-08-01T00:00:00Z</LocationChanged>
+				</Times>
+				<String>
+					<Key>Notes</Key>
+					<Value>ルート直下のエントリ &amp; 記号 &lt;テスト&gt; "引用"</Value>
+				</String>
+				<String>
+					<Key>Password</Key>
+					<Value ProtectInMemory="True">root-P@ss&amp;word</Value>
+				</String>
+				<String>
+					<Key>Title</Key>
+					<Value>ルート直下サービス</Value>
+				</String>
+				<String>
+					<Key>URL</Key>
+					<Value>https://root.example.jp/login</Value>
+				</String>
+				<String>
+					<Key>UserName</Key>
+					<Value>root-user</Value>
+				</String>
+				<AutoType>
+					<Enabled>True</Enabled>
+					<DataTransferObfuscation>0</DataTransferObfuscation>
+					<DefaultSequence />
+				</AutoType>
+				<History />
+			</Entry>
+			<Group>
+				<UUID>Z3JvdXAtd29yay0wMDAwMDA=</UUID>
+				<Name>業務</Name>
+				<Notes />
+				<IconID>48</IconID>
+				<Times>
+					<CreationTime>2026-08-20T01:02:03Z</CreationTime>
+					<LastModificationTime>2026-08-20T01:02:03Z</LastModificationTime>
+					<LastAccessTime>2026-08-20T01:02:03Z</LastAccessTime>
+					<ExpiryTime>2026-08-20T01:02:03Z</ExpiryTime>
+					<Expires>False</Expires>
+					<UsageCount>0</UsageCount>
+					<LocationChanged>2026-08-20T01:02:03Z</LocationChanged>
+				</Times>
+				<IsExpanded>True</IsExpanded>
+				<DefaultAutoTypeSequence />
+				<EnableAutoType>null</EnableAutoType>
+				<EnableSearching>null</EnableSearching>
+				<LastTopVisibleEntry>AAAAAAAAAAAAAAAAAAAAAA==</LastTopVisibleEntry>
+				<Group>
+					<UUID>Z3JvdXAtY2xvdWQtMDAwMDA=</UUID>
+					<Name>クラウド</Name>
+					<Notes />
+					<IconID>48</IconID>
+					<Times>
+						<CreationTime>2026-08-20T01:02:03Z</CreationTime>
+						<LastModificationTime>2026-08-20T01:02:03Z</LastModificationTime>
+						<LastAccessTime>2026-08-20T01:02:03Z</LastAccessTime>
+						<ExpiryTime>2026-08-20T01:02:03Z</ExpiryTime>
+						<Expires>False</Expires>
+						<UsageCount>0</UsageCount>
+						<LocationChanged>2026-08-20T01:02:03Z</LocationChanged>
+					</Times>
+					<IsExpanded>True</IsExpanded>
+					<DefaultAutoTypeSequence />
+					<EnableAutoType>null</EnableAutoType>
+					<EnableSearching>null</EnableSearching>
+					<LastTopVisibleEntry>AAAAAAAAAAAAAAAAAAAAAA==</LastTopVisibleEntry>
+					<Group>
+						<UUID>Z3JvdXAtZ29vZ2xlLTAwMDA=</UUID>
+						<Name>Google</Name>
+						<Notes />
+						<IconID>48</IconID>
+						<Times>
+							<CreationTime>2026-08-20T01:02:03Z</CreationTime>
+							<LastModificationTime>2026-08-20T01:02:03Z</LastModificationTime>
+							<LastAccessTime>2026-08-20T01:02:03Z</LastAccessTime>
+							<ExpiryTime>2026-08-20T01:02:03Z</ExpiryTime>
+							<Expires>False</Expires>
+							<UsageCount>0</UsageCount>
+							<LocationChanged>2026-08-20T01:02:03Z</LocationChanged>
+						</Times>
+						<IsExpanded>True</IsExpanded>
+						<DefaultAutoTypeSequence />
+						<EnableAutoType>null</EnableAutoType>
+						<EnableSearching>null</EnableSearching>
+						<LastTopVisibleEntry>AAAAAAAAAAAAAAAAAAAAAA==</LastTopVisibleEntry>
+						<Entry>
+							<UUID>ZW50cnktZ29vZ2xlLTAwMDE=</UUID>
+							<IconID>1</IconID>
+							<ForegroundColor />
+							<BackgroundColor />
+							<OverrideURL />
+							<Tags>重要;共有</Tags>
+							<Times>
+								<CreationTime>2025-01-15T09:30:00Z</CreationTime>
+								<LastModificationTime>2026-06-30T12:00:00Z</LastModificationTime>
+								<LastAccessTime>2026-06-30T12:00:00Z</LastAccessTime>
+								<ExpiryTime>2027-12-31T00:00:00Z</ExpiryTime>
+								<Expires>True</Expires>
+								<UsageCount>12</UsageCount>
+								<LocationChanged>2025-01-15T09:30:00Z</LocationChanged>
+							</Times>
+							<String>
+								<Key>KP2A_URL_1</Key>
+								<Value>https://mail.google.com/</Value>
+							</String>
+							<String>
+								<Key>KP2A_URL_2</Key>
+								<Value>https://drive.google.com/</Value>
+							</String>
+							<String>
+								<Key>Notes</Key>
+								<Value>Google Workspace 管理者
+2段階認証あり</Value>
+							</String>
+							<String>
+								<Key>Password</Key>
+								<Value ProtectInMemory="True">G00gle!Wsp#2026</Value>
+							</String>
+							<String>
+								<Key>Title</Key>
+								<Value>Google Workspace 管理</Value>
+							</String>
+							<String>
+								<Key>URL</Key>
+								<Value>https://admin.google.com/</Value>
+							</String>
+							<String>
+								<Key>UserName</Key>
+								<Value>admin@example.jp</Value>
+							</String>
+							<String>
+								<Key>otp</Key>
+								<Value ProtectInMemory="True">otpauth://totp/Google%3Aadmin%40example.jp?secret=JBSWY3DPEHPK3PXP&amp;issuer=Google&amp;algorithm=SHA1&amp;digits=6&amp;period=30</Value>
+							</String>
+							<String>
+								<Key>顧客番号</Key>
+								<Value>C-123456</Value>
+							</String>
+							<String>
+								<Key>復旧コード</Key>
+								<Value ProtectInMemory="True">abcd-efgh-ijkl</Value>
+							</String>
+							<Binary>
+								<Key>backup-codes.txt</Key>
+								<Value Ref="0" />
+							</Binary>
+							<AutoType>
+								<Enabled>True</Enabled>
+								<DataTransferObfuscation>0</DataTransferObfuscation>
+								<DefaultSequence />
+								<Association>
+									<Window>Google*</Window>
+									<KeystrokeSequence>{USERNAME}{TAB}{PASSWORD}{ENTER}</KeystrokeSequence>
+								</Association>
+							</AutoType>
+							<History>
+								<Entry>
+									<UUID>ZW50cnktZ29vZ2xlLTAwMDE=</UUID>
+									<IconID>1</IconID>
+									<ForegroundColor />
+									<BackgroundColor />
+									<OverrideURL />
+									<Tags />
+									<Times>
+										<CreationTime>2025-01-15T09:30:00Z</CreationTime>
+										<LastModificationTime>2025-01-15T09:30:00Z</LastModificationTime>
+										<LastAccessTime>2025-01-15T09:30:00Z</LastAccessTime>
+										<ExpiryTime>2025-01-15T09:30:00Z</ExpiryTime>
+										<Expires>False</Expires>
+										<UsageCount>0</UsageCount>
+										<LocationChanged>2025-01-15T09:30:00Z</LocationChanged>
+									</Times>
+									<String>
+										<Key>Password</Key>
+										<Value ProtectInMemory="True">old-password-1</Value>
+									</String>
+									<String>
+										<Key>Title</Key>
+										<Value>Google Workspace 管理</Value>
+									</String>
+									<String>
+										<Key>UserName</Key>
+										<Value>admin@example.jp</Value>
+									</String>
+								</Entry>
+								<Entry>
+									<UUID>ZW50cnktZ29vZ2xlLTAwMDE=</UUID>
+									<IconID>1</IconID>
+									<Times>
+										<CreationTime>2025-01-15T09:30:00Z</CreationTime>
+										<LastModificationTime>2025-12-01T00:00:00Z</LastModificationTime>
+										<Expires>False</Expires>
+									</Times>
+									<String>
+										<Key>Password</Key>
+										<Value ProtectInMemory="True">old-password-2</Value>
+									</String>
+									<String>
+										<Key>Title</Key>
+										<Value>Google Workspace 管理</Value>
+									</String>
+								</Entry>
+							</History>
+						</Entry>
+					</Group>
+					<Entry>
+						<UUID>ZW50cnktYXdzLTAwMDAwMDE=</UUID>
+						<IconID>0</IconID>
+						<Tags>インフラ</Tags>
+						<Times>
+							<CreationTime>2025-03-01T00:00:00Z</CreationTime>
+							<LastModificationTime>2025-03-02T00:00:00Z</LastModificationTime>
+							<LastAccessTime>2025-03-02T00:00:00Z</LastAccessTime>
+							<ExpiryTime>2025-03-02T00:00:00Z</ExpiryTime>
+							<Expires>False</Expires>
+							<UsageCount>0</UsageCount>
+							<LocationChanged>2025-03-01T00:00:00Z</LocationChanged>
+						</Times>
+						<String>
+							<Key>Notes</Key>
+							<Value />
+						</String>
+						<String>
+							<Key>Password</Key>
+							<Value ProtectInMemory="True">aws-secret-Pa55</Value>
+						</String>
+						<String>
+							<Key>Title</Key>
+							<Value>AWS コンソール</Value>
+						</String>
+						<String>
+							<Key>URL</Key>
+							<Value>https://console.aws.amazon.com/</Value>
+						</String>
+						<String>
+							<Key>UserName</Key>
+							<Value>ops</Value>
+						</String>
+						<String>
+							<Key>TimeOtp-Secret-Base32</Key>
+							<Value ProtectInMemory="True">GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ</Value>
+						</String>
+						<String>
+							<Key>TimeOtp-Length</Key>
+							<Value>8</Value>
+						</String>
+						<String>
+							<Key>TimeOtp-Period</Key>
+							<Value>60</Value>
+						</String>
+						<String>
+							<Key>TimeOtp-Algorithm</Key>
+							<Value>HMAC-SHA-256</Value>
+						</String>
+						<History />
+					</Entry>
+				</Group>
+				<Group>
+					<UUID>Z3JvdXAtbmFzLTAwMDAwMDA=</UUID>
+					<Name>社内NAS</Name>
+					<Notes />
+					<IconID>48</IconID>
+					<Times>
+						<CreationTime>2026-08-20T01:02:03Z</CreationTime>
+						<LastModificationTime>2026-08-20T01:02:03Z</LastModificationTime>
+						<LastAccessTime>2026-08-20T01:02:03Z</LastAccessTime>
+						<ExpiryTime>2026-08-20T01:02:03Z</ExpiryTime>
+						<Expires>False</Expires>
+						<UsageCount>0</UsageCount>
+						<LocationChanged>2026-08-20T01:02:03Z</LocationChanged>
+					</Times>
+					<IsExpanded>True</IsExpanded>
+					<Entry>
+						<UUID>ZW50cnktbmFzLTAwMDAwMDE=</UUID>
+						<IconID>0</IconID>
+						<Tags />
+						<Times>
+							<CreationTime>2024-11-11T11:11:11Z</CreationTime>
+							<LastModificationTime>2024-11-11T11:11:11Z</LastModificationTime>
+							<Expires>False</Expires>
+						</Times>
+						<String>
+							<Key>Notes</Key>
+							<Value>LAN 内のみ</Value>
+						</String>
+						<String>
+							<Key>Password</Key>
+							<Value ProtectInMemory="True">nas-admin-pw</Value>
+						</String>
+						<String>
+							<Key>Title</Key>
+							<Value>NAS 管理画面</Value>
+						</String>
+						<String>
+							<Key>URL</Key>
+							<Value>http://nas.example.local:5000/</Value>
+						</String>
+						<String>
+							<Key>UserName</Key>
+							<Value>admin</Value>
+						</String>
+						<History />
+					</Entry>
+					<Entry>
+						<UUID>ZW50cnktbmFzLTAwMDAwMDI=</UUID>
+						<IconID>0</IconID>
+						<Tags />
+						<Times>
+							<CreationTime>2024-11-11T11:11:11Z</CreationTime>
+							<LastModificationTime>2024-11-12T11:11:11Z</LastModificationTime>
+							<Expires>False</Expires>
+						</Times>
+						<String>
+							<Key>Password</Key>
+							<Value ProtectInMemory="True">nas-admin-pw-duplicate</Value>
+						</String>
+						<String>
+							<Key>Title</Key>
+							<Value>NAS 管理画面</Value>
+						</String>
+						<String>
+							<Key>URL</Key>
+							<Value>http://nas.example.local:5000/</Value>
+						</String>
+						<String>
+							<Key>UserName</Key>
+							<Value>admin2</Value>
+						</String>
+						<History />
+					</Entry>
+				</Group>
+			</Group>
+			<Group>
+				<UUID>RBRBRBRBRBRBRBRBRBRBRA==</UUID>
+				<Name>ごみ箱</Name>
+				<Notes />
+				<IconID>43</IconID>
+				<Times>
+					<CreationTime>2026-08-20T01:02:03Z</CreationTime>
+					<LastModificationTime>2026-08-20T01:02:03Z</LastModificationTime>
+					<Expires>False</Expires>
+				</Times>
+				<IsExpanded>True</IsExpanded>
+				<EnableAutoType>false</EnableAutoType>
+				<EnableSearching>false</EnableSearching>
+				<Entry>
+					<UUID>ZW50cnktdHJhc2gtMDAwMDE=</UUID>
+					<IconID>0</IconID>
+					<Tags />
+					<Times>
+						<CreationTime>2023-01-01T00:00:00Z</CreationTime>
+						<LastModificationTime>2023-01-01T00:00:00Z</LastModificationTime>
+						<Expires>False</Expires>
+					</Times>
+					<String>
+						<Key>Password</Key>
+						<Value ProtectInMemory="True">deleted-pw</Value>
+					</String>
+					<String>
+						<Key>Title</Key>
+						<Value>削除済みサービス</Value>
+					</String>
+					<String>
+						<Key>URL</Key>
+						<Value>https://old.example.com/</Value>
+					</String>
+					<String>
+						<Key>UserName</Key>
+						<Value>olduser</Value>
+					</String>
+					<History />
+				</Entry>
+			</Group>
+		</Group>
+		<DeletedObjects />
+	</Root>
+</KeePassFile>

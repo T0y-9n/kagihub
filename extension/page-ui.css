@@ -1,0 +1,22 @@
+:root { color-scheme: light; font: 15px/1.45 system-ui, "Yu Gothic UI", sans-serif; color: #172033; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-width: 0; background: transparent; }
+main { overflow: hidden; border: 1px solid #cfd6e2; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px rgb(14 30 50 / 22%); }
+.locked, .empty { margin: 0; padding: 12px; font-weight: 650; }
+.candidates { display: grid; max-height: 288px; overflow: auto; padding: 4px; gap: 2px; }
+.candidate { display: grid; width: 100%; border: 0; border-radius: 5px; padding: 8px 10px; text-align: left; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.candidate:hover, .candidate:focus-visible, .candidate[aria-selected="true"] { background: #eaf1fb; }
+.candidate:focus-visible, .candidate[aria-selected="true"] { outline: 2px solid #245a94; outline-offset: -2px; }
+.candidate strong, .candidate span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.candidate span { color: #53647b; font-size: 13px; }
+.capture { padding: 14px; }
+.capture h1 { margin: 0 0 4px; font-size: 17px; }
+.capture p { margin: 2px 0 10px; color: #53647b; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+button { border: 1px solid #b9c4d3; border-radius: 6px; padding: 7px 10px; color: #18324f; background: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+button.primary { border-color: #245a94; color: #fff; background: #245a94; }
+button:hover { filter: brightness(.97); }
+button:focus-visible { outline: 2px solid #245a94; outline-offset: 2px; }
+button:disabled { cursor: wait; opacity: .55; }
+.browser-saving { width: 100%; margin-top: 9px; border: 0; padding: 0; color: #245a94; background: transparent; text-align: left; text-decoration: underline; font-weight: 550; }
+.result { min-height: 20px; margin: 8px 0 0; color: #334a65; font-size: 14px; }

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <title>鍵ハブ新規登録試験</title>
+  </head>
+  <body>
+    <form action="/submitted" method="post" minlength="12" maxlength="16">
+      <label>利用者名<input id="user" name="user" autocomplete="username"></label>
+      <label>新しい合言葉<input id="new" name="new" type="password" autocomplete="new-password"
+        passwordrules="required: upper; required: digit; allowed: lower, upper, digit, [@]; minlength: 10;"
+        pattern="(?=.*[A-Z])(?=.*[0-9])[A-Za-z0-9@]{12,16}"></label>
+      <label>もう一度<input id="confirm" name="confirm" type="password" autocomplete="new-password"></label>
+      <button type="submit">登録する</button>
+    </form>
+    <button id="outside" type="button">欄の外</button>
+  </body>
+</html>

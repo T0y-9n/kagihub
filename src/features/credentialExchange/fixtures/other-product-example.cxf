@@ -1,0 +1,29 @@
+{
+  "version": { "major": 1, "minor": 0 },
+  "exporterRpId": "other-password-manager.example",
+  "exporterDisplayName": "Other Password Manager",
+  "timestamp": 1796515200,
+  "accounts": [
+    {
+      "id": "ZXhhbXBsZS1hY2NvdW50",
+      "username": "",
+      "email": "",
+      "collections": [],
+      "items": [
+        {
+          "id": "ZXhhbXBsZS1pdGVt",
+          "title": "Imported login",
+          "scope": { "urls": ["https://example.com/"], "androidApps": [] },
+          "credentials": [
+            {
+              "type": "basic-auth",
+              "username": { "fieldType": "string", "value": "" },
+              "password": { "fieldType": "concealed-string", "value": "" }
+            },
+            { "type": "future-credential" }
+          ]
+        }
+      ]
+    }
+  ]
+}

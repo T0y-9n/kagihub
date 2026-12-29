@@ -1,0 +1,40 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.secrets/
+dist
+dist-ssr
+artifacts/
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Real secrets (the template .env.mirror.example and the loader xserver/src/Config.php may be tracked)
+.env
+.env.*
+!.env.*.example
+xserver/config.local.php
+**/config.local.php
+
+# Windows passkey provider build output
+src-tauri/target/
+src-tauri/passkey-provider/target/
+ios/.build/
+ios/.swiftpm/
+ios/Package.resolved

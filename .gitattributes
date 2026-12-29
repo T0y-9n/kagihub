@@ -1,0 +1,7 @@
+# Keep the working tree LF even when core.autocrlf=true on the machine.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.kdbx binary
+*.msi binary
+*.zip binary

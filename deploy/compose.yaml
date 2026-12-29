@@ -1,0 +1,62 @@
+services:
+  key-vault-web:
+    profiles: ["nas-authoritative"]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    image: key-vault-web:0.1.0
+    restart: unless-stopped
+    depends_on:
+      key-vault-sync:
+        condition: service_healthy
+    ports:
+      - "${KV_WEB_BIND_ADDRESS:-127.0.0.1}:${KV_WEB_PUBLIC_PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+  key-vault-sync:
+    profiles: ["nas-authoritative"]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: key-vault-sync:0.1.0
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      KV_PORT: "8787"
+      KV_DATA_DIR: /data
+    ports:
+      - "${KV_BIND_ADDRESS:-127.0.0.1}:${KV_PUBLIC_PORT:-8787}:8787"
+    volumes:
+      - key-vault-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/v1/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+
+volumes:
+  key-vault-data:
+    name: key-vault-data

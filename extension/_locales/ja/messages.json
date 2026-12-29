@@ -1,0 +1,68 @@
+{
+  "brandName": {
+    "message": "鍵ハブ"
+  },
+  "extensionName": {
+    "message": "鍵ハブ自動入力"
+  },
+  "extensionDescription": {
+    "message": "鍵ハブで選んだログイン情報の入力、頼んだ時の新しいログイン情報の保存、鍵ハブに置いたパスキーの利用ができます。"
+  },
+  "actionTitle": {
+    "message": "鍵ハブから入力"
+  },
+  "commandAutoType": {
+    "message": "現在のページへ鍵ハブの資格情報をAuto-Type"
+  },
+  "commandOpen": {
+    "message": "鍵ハブの入力候補を開く"
+  },
+  "pickFromToolbar": {
+    "message": "鍵ハブ: ツールバーの鍵ハブから選んでください"
+  },
+  "frameSuggestions": {
+    "message": "鍵ハブの入力候補"
+  },
+  "frameSave": {
+    "message": "鍵ハブの保存確認"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "closeNotice": {
+    "message": "鍵ハブの通知を閉じる"
+  },
+  "totpFailed": {
+    "message": "確認コードを作れませんでした。鍵ハブが開いているか確かめてください。"
+  },
+  "totpInserted": {
+    "message": "確認コードを入れました。送信はご自身で行ってください。"
+  },
+  "totpLabel": {
+    "message": "鍵ハブ確認コード"
+  },
+  "totpOffer": {
+    "message": "鍵ハブ: さきほど入れたログインの確認コードを入れられます。"
+  },
+  "totpInsert": {
+    "message": "確認コードを入れる"
+  },
+  "captureUnlock": {
+    "message": "このログイン情報は保存されていません。鍵ハブを開いて解錠してください。初回は「ブラウザ自動入力」から拡張機能IDを登録して接続し、サイトで再度ログインしてください。"
+  },
+  "captureConnect": {
+    "message": "このログイン情報は保存されていません。拡張の「接続設定」で鍵ハブのURLを登録して保存し、金庫を解錠してください。初回は「ブラウザ自動入力」から拡張機能IDを登録して接続し、サイトで再度ログインしてください。"
+  },
+  "captureFailed": {
+    "message": "このログイン情報は保存されていません。拡張機能の一時保存に失敗しました。鍵ハブの候補を確認し、見当たらない場合は対象サイトで再度ログインしてください。"
+  },
+  "captureQueueFull": {
+    "message": "保存候補が上限の$COUNT$件に達しました。このログイン情報は保存されていません。鍵ハブで既存の候補を確認してください。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  }
+}

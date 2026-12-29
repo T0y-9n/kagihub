@@ -1,0 +1,62 @@
+:root { color-scheme: dark; font-family: "Segoe UI", "Yu Gothic UI", sans-serif; }
+body { width: 360px; margin: 0; color: #edf3f0; background: #101714; }
+header { display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid #2a3832; }
+.mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: #092017; background: #7fe0b1; font-weight: 800; }
+main { padding: 16px; }
+.status { color: #b7c8c0; font-size: 13px; line-height: 1.6; }
+.shortcut-note { margin: -4px 0 12px; color: #7f968b; font-size: 11px; line-height: 1.45; }
+.shortcut-note kbd { padding: 1px 4px; color: #c8ddd3; background: #1b2822; border: 1px solid #3b5047; border-radius: 4px; }
+.candidates { display: grid; gap: 8px; margin: 12px 0; }
+button { font: inherit; }
+.candidate { display: grid; gap: 4px; width: 100%; padding: 12px; text-align: left; color: inherit; background: #18231e; border: 1px solid #34463e; border-radius: 10px; cursor: pointer; }
+.candidate:hover { border-color: #7fe0b1; background: #1d2b25; }
+.candidate:disabled { opacity: .55; }
+.path { color: #9bb9ab; font-size: 12px; }
+.hint { color: #718a7e; font-size: 11px; }
+.secondary { width: 100%; padding: 9px; color: #b7c8c0; background: transparent; border: 1px solid #34463e; border-radius: 8px; cursor: pointer; }
+.eyebrow { color: #efad54; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.ai-approval { margin: 0 0 16px; padding: 13px; border: 1px solid #765527; border-radius: 11px; background: #211a11; }
+.ai-request { margin-top: 10px; padding-top: 10px; border-top: 1px solid #45351f; }
+.ai-request:first-child { margin-top: 6px; padding-top: 0; border-top: 0; }
+.ai-request h2 { margin: 0 0 5px; font-size: 15px; }
+.ai-request dl { margin: 8px 0; }
+.ai-request dl > div { display: grid; grid-template-columns: 74px 1fr; gap: 6px; padding: 3px 0; font-size: 11px; }
+.ai-request dt { color: #a99070; }
+.ai-request dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.approval-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+.approve, .deny { padding: 9px; border-radius: 8px; font: inherit; font-weight: 750; cursor: pointer; }
+.approve { color: #092017; background: #7fe0b1; border: 0; }
+.approve:disabled, .deny:disabled { opacity: .45; cursor: not-allowed; }
+.deny { color: #e7c9b4; background: transparent; border: 1px solid #76553d; }
+.approval-warning { color: #e9a56a; font-size: 11px; line-height: 1.5; }
+.privacy-note { margin: 8px 0 0; color: #88765f; font-size: 10px; line-height: 1.45; }
+.lan-http-warning { margin: 10px 0; padding: 10px; border: 1px solid #b46c35; border-radius: 8px; color: #f0c098; background: #2a1a10; font-size: 11px; line-height: 1.55; }
+.lan-http-warning p { margin: 0 0 7px; overflow-wrap: anywhere; }
+.lan-http-warning p:last-child { margin-bottom: 0; }
+.lan-http-warning label { display: flex; align-items: flex-start; gap: 7px; }
+.lan-http-warning input { flex: 0 0 auto; margin-top: 3px; accent-color: #efad54; }
+.handoff-candidates { display: grid; gap: 6px; margin: 8px 0; }
+.handoff-candidate { display: flex; align-items: flex-start; gap: 8px; padding: 8px; border: 1px solid #45351f; border-radius: 8px; font-size: 11px; cursor: pointer; }
+.handoff-candidate input { flex: 0 0 auto; margin-top: 2px; accent-color: #7fe0b1; }
+.handoff-candidate .path { display: block; }
+.handoff-group { margin: 10px 0 0; color: #b7c8c0; font-size: 11px; font-weight: 600; }
+.macro-record { margin: 0 0 12px; padding: 12px; border: 1px solid #34463e; border-radius: 11px; background: #141d19; }
+.macro-record p { margin: 6px 0 0; color: #b7c8c0; font-size: 12px; line-height: 1.55; }
+.macro-record .record-actions { display: grid; gap: 7px; margin-top: 9px; }
+.macro-record .record-actions.two { grid-template-columns: 1fr 1fr; }
+.macro-record code { display: block; margin: 6px 0 0; padding: 7px 8px; color: #7fe0b1; background: #0f1613; border: 1px solid #2b3a33; border-radius: 7px; font-size: 12px; overflow-wrap: anywhere; }
+.macro-record select, .macro-record input[type="text"] { width: 100%; margin-top: 6px; padding: 7px 8px; color: #e6efe9; background: #0f1613; border: 1px solid #34463e; border-radius: 7px; font: inherit; font-size: 12px; }
+.macro-record .record-suggest { color: #efad54; font-weight: 700; }
+
+/* §25.10.8: the app's executable no longer matches the one the grant was given to. */
+.identity-warning { margin: 10px 0; padding: 10px; border: 1px solid #b46c35; border-radius: 8px; color: #f0c098; background: #2a1a10; font-size: 11px; line-height: 1.55; }
+.identity-warning p { margin: 0 0 7px; }
+.identity-warning dl { margin: 0; display: grid; gap: 4px; }
+.identity-warning dt { color: #d9b48c; font-size: 10px; }
+.identity-warning dd { margin: 0; overflow-wrap: anywhere; font-family: ui-monospace, monospace; }
+/* §25.10.3: default off. One tick here is the only thing that creates a standing permission. */
+/* Never stay silent about why there is no candidate: say that the vault has an item with a similar host. */
+.lookalike-warning { margin: 10px 0; padding: 10px; border: 1px solid #b46c35; border-radius: 8px; color: #f0c098; background: #2a1a10; font-size: 11px; line-height: 1.55; }
+.lookalike-warning p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.lookalike-warning p:last-child { margin-bottom: 0; }
+.pairing-code { margin: 8px 0; font-size: 26px; font-weight: 750; letter-spacing: .08em; }
