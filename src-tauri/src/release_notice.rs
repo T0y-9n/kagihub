@@ -179,6 +179,12 @@ mod tests {
             latest_release("vitejs/vite", &Version::new(9999, 0, 0)).unwrap(),
             None
         );
+        let own = configured_repository(Some(&packaged(include_str!("../tauri.public.conf.json"))))
+            .unwrap()
+            .unwrap();
+        assert!(latest_release(&own, &Version::new(0, 1, 0))
+            .unwrap()
+            .is_some());
         assert!(latest_release("vitejs/no-such-repository-here", &Version::new(1, 0, 0)).is_err());
     }
 }
